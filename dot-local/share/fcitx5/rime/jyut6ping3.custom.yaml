@@ -21,6 +21,5 @@ patch:
     - { when: has_menu, accept: Control+l, send: Down }
     - { when: has_menu, accept: Control+k, send: Page_Up }
     - { when: has_menu, accept: Control+j, send: Page_Down }
-  switches/+/0:
-    name: ascii_mode
-    reset: 1
+    - { when: always, accept: "Control+space", toggle: ascii_mode }
+  switches/@0/reset: 1

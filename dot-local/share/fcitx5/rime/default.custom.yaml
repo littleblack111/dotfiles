@@ -8,5 +8,3 @@ patch:
     Control_R: noop
     Caps_Lock: noop
     Eisu_toggle: noop
-  key_binder/bindings/+:
-    - { when: always, accept: "Control+space", toggle: ascii_mode }
