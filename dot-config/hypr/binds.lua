@@ -75,9 +75,9 @@ hl.bind("XF86AudioMute",
 	hl.dsp.exec_cmd(
 		"wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle && pw-play /usr/share/sounds/freedesktop/stereo/audio-volume-change.oga"))
 hl.bind("XF86AudioMicMute", hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"))
-hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl position 5+"))
+hl.bind("XF86AudioNext", hl.dsp.exec_cmd("qs ipc call mpris seek 5+"))
 hl.bind("XF86AudioNext", hl.dsp.exec_cmd("playerctl -p spotify next"), { long_press = true })
-hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl position 5-"))
+hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("qs ipc call mpris seek 5-"))
 hl.bind("XF86AudioPrev", hl.dsp.exec_cmd("playerctl -p spotify previous"), { long_press = true })
 hl.bind("XF86AudioPlay",
 	hl.dsp.exec_cmd(
