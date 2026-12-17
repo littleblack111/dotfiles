@@ -1,7 +1,9 @@
+backup_config_files: true
 distribution_code_name: "fcitx-rime"
 distribution_name: Rime
-distribution_version: 5.1.14
+distribution_version: 5.1.17
 install_time: "Wed Sep 18 17:06:34 2024"
 installation_id: "55354f48-4773-4a5d-877f-cd0b880659d6"
-rime_version: 1.17.0
-update_time: "Tue Jun 23 17:42:41 2026"
+rime_version: 1.18.0
+sync_dir: "/home/system/.local/share/fcitx5/rime/sync"
+update_time: "Wed Dec  2 14:10:23 2026"

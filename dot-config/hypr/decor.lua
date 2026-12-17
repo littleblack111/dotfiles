@@ -1,3 +1,31 @@
+local function withAlpha(color, alpha)
+	local hex = color:match("^rgba?%((%x+)%)$")
+	if not hex then
+		return color
+	end
+
+	local fraction
+	if type(alpha) == "string" then
+		local percent = alpha:match("^%s*([%d%.]+)%s*%%%s*$")
+		if percent then
+			fraction = tonumber(percent) / 100
+		else
+			alpha = tonumber(alpha)
+		end
+	end
+	if type(alpha) == "number" then
+		fraction = alpha > 1 and alpha / 100 or alpha
+	end
+	if not fraction then
+		return color
+	end
+
+	fraction = math.max(0, math.min(1, fraction))
+	return string.format("rgba(%s%02X)", hex:sub(1, 6), math.floor(fraction * 255 + 0.5))
+end
+
+local borderAlpha = colors.border_alpha
+
 hl.config({
 	general = {
 		gaps_in     = 3,
@@ -6,8 +34,8 @@ hl.config({
 		border_size = 3,
 
 		col         = {
-			active_border   = { colors = { colors.color15, colors.color13, colors.color10, colors.color8, colors.color6, colors.color4, colors.color2, colors.color0, } }, -- angle = 45
-			inactive_border = colors.background,
+			active_border   = { colors = { withAlpha(colors.color15, borderAlpha), withAlpha(colors.color13, borderAlpha), withAlpha(colors.color10, borderAlpha), withAlpha(colors.color8, borderAlpha), withAlpha(colors.color6, borderAlpha), withAlpha(colors.color4, borderAlpha), withAlpha(colors.color2, borderAlpha), withAlpha(colors.color0, borderAlpha), } }, -- angle = 45
+			inactive_border = withAlpha(colors.background, borderAlpha),
 		},
 	},
 
@@ -38,6 +66,8 @@ hl.config({
 			-- heavy,
 			size = 5, -- 10,
 			passes = 5, -- 4,
+			proportional = true,
+			-- variant = "drops",
 			-- light,
 			-- size = 8,
 			-- passes = 3,
@@ -51,12 +81,31 @@ hl.config({
 			ignore_opacity = true, -- KEEP THIS, THIS MAKE BLUR ACTUALLY BLUR COOL
 			input_methods = true,
 			special = true,
+
+			drops = {
+				-- speed = 5
+			},
+
+			glass = {
+				size = 45
+			},
+
+			aurora = {
+				color1 = colors.background,
+				color2 = colors.foreground,
+				-- intensity = 1,
+				-- speed = 10
+			},
 		},
 
-		motion_blur ={
+		motion_blur = {
 			enabled = true,
 			-- samples = 64,
 		},
+
+		wobble = {
+			enabled = true,
+		}
 	},
 
 	animations = {

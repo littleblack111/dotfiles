@@ -118,6 +118,6 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd('while true; do hyperhdr; done')
 	-- hl.exec_cmd('video-guard')
 
-	hl.exec_cmd('while true; do ~/scripts/flipper-ac.py "$(nc -lp 4883)"; done')
-	hl.exec_cmd('while true; do nc -lp 4884 -e "~/scripts/flipper-ac.py statusBool"; done')
+	-- hl.exec_cmd('while true; do ~/scripts/flipper-ac.py "$(nc -lp 4883)"; done')
+	-- hl.exec_cmd('while true; do nc -lp 4884 -e "~/scripts/flipper-ac.py statusBool"; done')
 end)

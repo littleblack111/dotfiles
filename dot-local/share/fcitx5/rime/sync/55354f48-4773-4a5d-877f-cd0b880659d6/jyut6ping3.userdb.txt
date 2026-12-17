@@ -2,50 +2,521 @@
 #@/db_name	jyut6ping3
 #@/db_type	userdb
 #@/rime_version	1.17.0
-#@/tick	44
+#@/tick	762
 #@/user_id	55354f48-4773-4a5d-877f-cd0b880659d6
-bat1 	不	c=1 d=0.99005 t=44
-ceon1 	春	c=2 d=1.96531 t=44
-cyun4 bou6 	全部	c=1 d=0.951229 t=44
-dak1 	得	c=1 d=0.960789 t=44
-dim2 gaai2 	點解	c=1 d=0.970446 t=44
-faan2 	反	c=1 d=1 t=44
-fu1 jin2 	敷演	c=1 d=1 t=44
-gei3 	既	c=1 d=0.995012 t=44
-giu1 	嬌	c=1 d=0.99005 t=44
-gyun2 	卷	c=1 d=0.995012 t=44
-hou2 	好	c=1 d=0.995012 t=44
-jan4 man4 	人文	c=0 d=0.099005 t=44
-jat1 ding6 	一定	c=1 d=0.97531 t=44
-ji1 jyun2 	醫院	c=0 d=0.197516 t=44
-jiu3 	要	c=1 d=0.980199 t=44
-jung6 	用	c=2 d=1.9316 t=44
-jyu5 	與	c=1 d=0.995012 t=44
-jyu5 jin4 	語言	c=1 d=0.980199 t=44
-keoi5 	佢	c=1 d=0.99005 t=44
-laa1 	啦	c=1 d=0.965605 t=44
-lan2 	撚	c=0 d=0.099005 t=44
-li1 	唎	c=0 d=0.099005 t=44
-luk6 	六	c=1 d=0.99005 t=44
-m4 	唔	c=2 d=1.89137 t=44
-m4 hai2 ge3 waa2 	唔喺嘅話	c=1 d=0.927743 t=44
-maa3 	嘛	c=0 d=0.099005 t=44
-maa3 li1 ji1 jyun2 	嘛唎醫院	c=1 d=0.995012 t=44
-maa4 lei6 	麻利	c=0 d=0.0985112 t=44
-maa4 lei6 ji1 jyun2 	麻利醫院	c=2 d=1.99005 t=44
-man6 	問	c=1 d=1 t=44
-mou4 waa6 ho2 syut3 	無話可說	c=1 d=0.985112 t=44
-mou5 	冇	c=0 d=0.099005 t=44
-mou5 lan2 jan4 man4 	冇撚人文	c=1 d=0.995012 t=44
-nei5 le1 	您呢	c=1 d=1 t=44
-ngo5 	我	c=1 d=0.932394 t=44
-noi6 gyun3 	內眷	c=1 d=0.99005 t=44
-sei2 mong4 	死亡	c=1 d=0.995012 t=44
-seoi2 	水	c=1 d=1 t=44
-siu1 duk6 	消毒	c=1 d=0.995012 t=44
-taa1 	她	c=2 d=1.84163 t=44
-zau6 	就	c=2 d=1.89307 t=44
-zeoi3 	醉	c=1 d=1 t=44
-zi1 	之	c=1 d=1 t=44
-zi3 ming4 	志明	c=1 d=1 t=44
-zik6 zip3 	直接	c=1 d=0.941765 t=44
+aa3 maa1 	阿媽	c=1 d=0.995012 t=762
+aa4 	呀	c=3 d=2.86903 t=762
+baak3 gaa1 	百家	c=1 d=1 t=762
+baak6 	白	c=1 d=0.995012 t=762
+baak6 waa2 	白話	c=2 d=1.97521 t=762
+baau1 	包	c=1 d=0.995012 t=762
+bat1 	不	c=5 d=4.5466 t=762
+bat1 fu6 zaak3 	不負責	c=1 d=0.99005 t=762
+bat1 gwo3 	不過	c=2 d=1.83314 t=762
+bat1 jung6 ze6 	不用謝	c=1 d=0.985112 t=762
+bat1 se2 	不捨	c=2 d=1.99501 t=762
+bat1 soeng5 	不上	c=1 d=0.995012 t=762
+bat1 wui2 	不會	c=1 d=0.895834 t=762
+bat6 	拔	c=1 d=0.965605 t=762
+bei2 	畀	c=4 d=3.84687 t=762
+bei2 jan4 	畀人	c=1 d=0.980199 t=762
+bei6 bik1 	被迫	c=1 d=0.951229 t=762
+bei6 keoi5 	被拒	c=0 d=0.0960789 t=762
+bei6 keoi5 laau1 	被拒撈	c=1 d=0.965605 t=762
+bin1 go3 	邊個	c=1 d=0.97531 t=762
+biu2 gaak3 	表格	c=1 d=0.904837 t=762
+bong1 	幫	c=3 d=2.52033 t=762
+bong1 m4 dou2 	幫唔倒	c=0 d=0.0995012 t=762
+bong1 ngo5 	幫我	c=1 d=0.99005 t=762
+bou6 	步	c=1 d=1 t=762
+bun3 	半	c=1 d=1 t=762
+but6 	撥	c=1 d=1 t=762
+caa1 keoi5 	差距	c=1 d=0.980199 t=762
+caa1 siu1 	叉燒	c=1 d=0.985112 t=762
+caa4 	搽	c=1 d=1 t=762
+caak3 	拆	c=1 d=0.995012 t=762
+caau3 	摷	c=1 d=0.995012 t=762
+caau4 pei4 	巢脾	c=1 d=1 t=762
+cat6 tau4 	柒頭	c=2 d=1.86667 t=762
+cau3 	臭	c=2 d=1.71285 t=762
+cau3 hai1 	臭閪	c=1 d=0.865022 t=762
+cau3 pei3 	臭屁	c=1 d=0.995012 t=762
+ceoi1 	吹	c=2 d=1.9605 t=762
+ceoi1 seoi2 	吹水	c=1 d=1 t=762
+ceoi1 zoeng3 	吹脹	c=1 d=1 t=762
+ceoi4 zi1 	隨之	c=1 d=0.985112 t=762
+ceon1 	春	c=7 d=6.6539 t=762
+ceon1 giu1 	春嬌	c=1 d=0.965605 t=762
+cin2 	錢	c=1 d=0.97531 t=762
+cin4 dik6 	前敵	c=1 d=0.995012 t=762
+ciu1 	超	c=2 d=1.97025 t=762
+ciu3 pei4 	俏皮	c=1 d=0.99005 t=762
+ciu4 jyu5 	潮語	c=1 d=1 t=762
+co3 m4 	錯唔	c=1 d=0.995012 t=762
+co3 ng6 	錯誤	c=1 d=1 t=762
+co5 lok6 jyu1 	坐落於	c=1 d=0.995012 t=762
+coi4 	才	c=1 d=0.965605 t=762
+cou4 lyun1 baa1 bai3 	嘈亂巴閉	c=1 d=1 t=762
+cung1 jau4 beng2 	蔥油餅	c=1 d=1 t=762
+cung1 loeng4 	沖涼	c=1 d=0.980199 t=762
+cung4 	重	c=1 d=0.995012 t=762
+cyun4 bou6 	全部	c=1 d=0.951229 t=762
+cyun4 sing4 	傳承	c=1 d=1 t=762
+daa2 laang5 zan3 	打冷震	c=1 d=0.980199 t=762
+daa2 zi6 	打字	c=1 d=0.960789 t=762
+daai6 	大	c=1 d=0.97531 t=762
+daan1 diu6 	單調	c=1 d=1 t=762
+daan6 	但	c=2 d=1.87203 t=762
+dai1 	低	c=1 d=0.995012 t=762
+dak1 	得	c=2 d=1.89382 t=762
+dau2 	抖	c=3 d=2.81724 t=762
+de2 	嗲	c=1 d=0.985112 t=762
+deoi3 	對	c=1 d=0.937067 t=762
+di1 	啲	c=4 d=3.40157 t=762
+dik1 	的	c=7 d=5.93356 t=762
+dim2 	點	c=1 d=0.995012 t=762
+dim2 gaai2 	點解	c=4 d=3.58988 t=762
+dim2 joeng2 	點樣	c=1 d=0.932394 t=762
+dim2 soeng5 	點上	c=0 d=0.0932394 t=762
+dim2 zing2 	點整	c=1 d=0.980199 t=762
+ding6 hai6 	定係	c=2 d=1.93605 t=762
+ding6 kei4 	定期	c=1 d=1 t=762
+dit3 	跌	c=1 d=0.99005 t=762
+diu2 	屌	c=3 d=2.55178 t=762
+diu2 nei5 lou5 mou2 	屌你老母	c=3 d=2.80447 t=762
+diu6 	掉	c=2 d=1.95084 t=762
+diu6 sik1 	掉色	c=1 d=0.995012 t=762
+diu6 sik1 	調色	c=1 d=0.99005 t=762
+do1 jyu4 	多餘	c=1 d=0.97531 t=762
+dou1 	都	c=7 d=5.54525 t=762
+dou1 mou5 	都冇	c=1 d=0.97531 t=762
+dou2 	到	c=1 d=0.985112 t=762
+duk6 	毒	c=1 d=0.995012 t=762
+duk6 	讀	c=1 d=0.985112 t=762
+dung1 sai1 	東西	c=1 d=0.951229 t=762
+e6 	誒	c=1 d=0.99005 t=762
+faa1 	花	c=1 d=0.99005 t=762
+faa3 	化	c=1 d=0.995012 t=762
+faai3 di1 la1 	快啲啦	c=1 d=1 t=762
+faan1 lai4 	返嚟	c=1 d=0.918512 t=762
+faan2 	反	c=3 d=2.81613 t=762
+faan2 bit6 	反別	c=1 d=0.937067 t=762
+faan2 bun6 	反叛	c=1 d=0.960789 t=762
+faan2 faan2 	返返	c=0 d=0.083527 t=762
+faan2 faan2 lei5 	返返理	c=1 d=0.839457 t=762
+faan2 lei6 	返利	c=1 d=0.913931 t=762
+faan6 tyun4 	飯糰	c=1 d=0.970446 t=762
+faat3 	發	c=1 d=0.99005 t=762
+faat3 din1 	發癲	c=1 d=0.995012 t=762
+faat3 sang1 	發生	c=0 d=0.0995012 t=762
+fau4 kwaa1 	浮誇	c=5 d=4.87234 t=762
+fu1 jin2 	敷演	c=1 d=1 t=762
+fu3 ga3 	副㗎	c=1 d=1 t=762
+fu3 si6 saan1 	富士山	c=2 d=1.95556 t=762
+fu3 si6 saan1 haa6 	富士山下	c=1 d=0.99005 t=762
+fu6 haap6 	負篋	c=3 d=2.95064 t=762
+fu6 ho6 	負荷	c=1 d=0.995012 t=762
+fu6 mou5 	父母	c=1 d=0.941765 t=762
+fuk6 jung6 	服用	c=1 d=0.99005 t=762
+fung1 	風	c=1 d=1 t=762
+gaa1 jan4 	家人	c=1 d=1 t=762
+gaa1 jau2 	加油	c=1 d=1 t=762
+gaa1 mou6 	家務	c=1 d=1 t=762
+gaai3 	戒	c=2 d=1.93143 t=762
+gaai3 jap6 	介入	c=1 d=0.995012 t=762
+gaau1 	交	c=1 d=1 t=762
+gam1 	今	c=1 d=0.960789 t=762
+gam1 do1 	甘多	c=1 d=1 t=762
+gam2 jim5 	感染	c=1 d=1 t=762
+gam3 	咁	c=3 d=2.76576 t=762
+gan1 	跟	c=1 d=0.995012 t=762
+gan2 	緊	c=1 d=1 t=762
+ge3 	嘅	c=4 d=3.34913 t=762
+gei2 luk6 pin2 	紀錄片	c=1 d=0.97531 t=762
+gei2 noi6 	幾耐	c=1 d=1 t=762
+gei3 	既	c=1 d=0.995012 t=762
+geng3 tau4 	鏡頭	c=1 d=1 t=762
+gin1 zing1 	堅貞	c=1 d=0.955997 t=762
+giu1 	嬌	c=2 d=1.9802 t=762
+giu3 	叫	c=1 d=0.860708 t=762
+go3 	個	c=2 d=1.92312 t=762
+go3 go3 	個個	c=1 d=0.97531 t=762
+goi3 	蓋	c=2 d=1.96531 t=762
+goi3 goi3 	蓋蓋	c=2 d=1.99501 t=762
+gon1 	乾	c=2 d=1.95064 t=762
+gong2 	講	c=4 d=3.17053 t=762
+gong2 je5 	講嘢	c=1 d=1 t=762
+gong3 lok6 	降落	c=1 d=1 t=762
+gu2 baau1 	估包	c=1 d=0.980199 t=762
+gu2 jan4 wan4 	古人云	c=1 d=1 t=762
+gun1 	觀	c=1 d=0.99005 t=762
+gwai2 	鬼	c=3 d=2.65642 t=762
+gwai3 zit3 	季節	c=1 d=1 t=762
+gwak6 	𥕏	c=1 d=0.985112 t=762
+gwo3 	過	c=1 d=0.980199 t=762
+gwo3 lei5 	過哩	c=3 d=2.66638 t=762
+gwong1 	光	c=1 d=1 t=762
+gwong1 fai1 	光輝	c=2 d=1.99501 t=762
+gwong2 dung1 waa2 	廣東話	c=1 d=0.806541 t=762
+gyun2 	卷	c=1 d=0.995012 t=762
+haa1 	𡄟	c=1 d=0.856415 t=762
+haa1 lo4 	哈羅	c=1 d=0.985112 t=762
+haa6 	下	c=2 d=1.94624 t=762
+haam3 	喊	c=1 d=1 t=762
+haang4 	行	c=2 d=1.9605 t=762
+haau2 gu2 	考古	c=1 d=1 t=762
+haau6 jing3 	效應	c=1 d=1 t=762
+hai2 dou6 	喺度	c=2 d=1.73021 t=762
+hai6 	係	c=1 d=0.960789 t=762
+han2 do1 	很多	c=2 d=1.94649 t=762
+hau6 	後	c=1 d=0.995012 t=762
+hei2 fun1 	喜歡	c=1 d=0.97531 t=762
+hei3 lung6 	戲弄	c=1 d=1 t=762
+heoi3 	去	c=2 d=1.79434 t=762
+heoi3 zung1 sam1 	去中心	c=1 d=0.985112 t=762
+hing1 	輕	c=2 d=1.99501 t=762
+hing1 fan5 zai1 	興奮劑	c=1 d=1 t=762
+hit3 	歇	c=1 d=1 t=762
+ho2 wu3 	可惡	c=1 d=1 t=762
+ho4 fong3 	何況	c=1 d=1 t=762
+hoi2 	海	c=3 d=2.91681 t=762
+hoi2 dei6 	海地	c=0 d=0.198506 t=762
+hoi2 dei6 laau1 	海地撈	c=1 d=1 t=762
+hoi2 dei6 lo1 	海地囉	c=1 d=0.995012 t=762
+hoi2 jim4 	海鹽	c=1 d=0.99005 t=762
+hoi2 long6 	海浪	c=4 d=3.90718 t=762
+hok6 wui2 	學會	c=1 d=0.980199 t=762
+hon4 	寒	c=2 d=1.92168 t=762
+hou2 	好	c=2 d=1.96042 t=762
+hou2 ging6 	好勁	c=1 d=0.995012 t=762
+hung1 	空	c=1 d=0.985112 t=762
+hung4 	紅	c=4 d=3.85924 t=762
+ik1 si4 	X	c=1 d=1 t=762
+in1 	In	c=1 d=0.980199 t=762
+jam1 	音	c=5 d=4.63772 t=762
+jam1 pe1 gan2 	音啤緊	c=1 d=0.995012 t=762
+jam2 seoi2 	飲水	c=1 d=0.995012 t=762
+jam6 sing3 	任性	c=1 d=1 t=762
+jan1 wai6 	因爲	c=2 d=1.73221 t=762
+jan4 	人	c=2 d=1.95566 t=762
+jan4 man4 	人文	c=0 d=0.099005 t=762
+jat1 	一	c=2 d=1.97531 t=762
+jat1 cek3 	一尺	c=1 d=0.995012 t=762
+jat1 ding6 	一定	c=1 d=0.97531 t=762
+jat1 go3 	一個	c=2 d=1.77406 t=762
+jat1 go3 jan1 	一個人	c=1 d=0.955997 t=762
+jat1 mun4 	一門	c=1 d=0.995012 t=762
+jat6 	日	c=4 d=3.8834 t=762
+jat6 bun2 gwai2 zi2 	日本鬼子	c=1 d=0.995012 t=762
+jat6 tau2 	日頭	c=1 d=0.941765 t=762
+jau2 zi2 	柚子	c=1 d=1 t=762
+jau4 hei3 	遊戲	c=1 d=0.99005 t=762
+jau5 	有	c=2 d=1.94128 t=762
+jau5 ceoi3 	有趣	c=1 d=1 t=762
+jau5 mou4 	有無	c=2 d=1.94605 t=762
+jau5 mou5 	有冇	c=2 d=1.9802 t=762
+jau5 mou5 dak1 	有冇得	c=1 d=0.99005 t=762
+je5 si6 	野事	c=0 d=0.0878095 t=762
+ji1 jyun2 	醫院	c=0 d=0.197516 t=762
+ji1 laai6 	依賴	c=1 d=1 t=762
+ji2 	咦	c=1 d=0.980199 t=762
+ji4 gaa1 	而家	c=1 d=0.985112 t=762
+jin6 zoi6 	現在	c=1 d=0.960789 t=762
+jing1 faa1 	櫻花	c=3 d=2.9261 t=762
+jing1 man2 	英文	c=1 d=1 t=762
+jiu3 	要	c=3 d=2.83545 t=762
+jiu4 jiu2 	搖搖	c=1 d=0.995012 t=762
+joeng6 	樣	c=1 d=1 t=762
+joeng6 bou6 	讓步	c=1 d=1 t=762
+jung4 ji6 	容易	c=1 d=0.980199 t=762
+jung6 	用	c=4 d=3.60014 t=762
+jyu4 gwo2 	如果	c=1 d=0.946485 t=762
+jyu5 	與	c=3 d=2.87218 t=762
+jyu5 jin4 	語言	c=1 d=0.980199 t=762
+jyun2 	丸	c=1 d=1 t=762
+jyun6 ji3 	願意	c=1 d=1 t=762
+kau4 	球	c=1 d=0.99005 t=762
+kei4 	琪	c=2 d=1.96062 t=762
+keoi1 zuk6 	驅逐	c=1 d=1 t=762
+keoi5 	佢	c=1 d=0.99005 t=762
+koek3 	卻	c=1 d=1 t=762
+kwan4 dai2 	裙底	c=1 d=0.99005 t=762
+laa1 	啦	c=1 d=0.965605 t=762
+laa3 me1 	喇咩	c=1 d=1 t=762
+laam6 ce1 	纜車	c=1 d=1 t=762
+laan5 	懶	c=5 d=4.51209 t=762
+laau1 	撈	c=0 d=0.186562 t=762
+laau1 gou1 	撈高	c=1 d=0.970446 t=762
+laau1 ngo5 	撈我	c=3 d=2.85998 t=762
+lam4 	林	c=1 d=0.99005 t=762
+lan2 	撚	c=0 d=0.099005 t=762
+lan2 je5 	撚嘢	c=1 d=0.904837 t=762
+lat1 	甩	c=1 d=1 t=762
+lat1 sik1 	甩色	c=1 d=1 t=762
+lau6 din6 	漏電	c=1 d=1 t=762
+le1 	呢	c=1 d=0.995012 t=762
+lei4 hoi1 	離開	c=1 d=0.985112 t=762
+lei5 	理	c=1 d=1.0827 t=762
+li1 	唎	c=0 d=0.099005 t=762
+lin4 bat1 	連筆	c=1 d=1 t=762
+ling4 	零	c=1 d=1 t=762
+ling5 	領	c=1 d=1 t=762
+liu5 	了	c=6 d=5.46525 t=762
+liu5 gaai2 	瞭解	c=1 d=0.995012 t=762
+lo1 	囉	c=0 d=0.099005 t=762
+loeng4 	良	c=1 d=1 t=762
+loeng5 go3 	兩個	c=2 d=1.91693 t=762
+long5 	朗	c=1 d=1 t=762
+lou4 cou4 	勞嘈	c=1 d=0.995012 t=762
+lou5 	老	c=2 d=1.80086 t=762
+lou5 cou4 	老曹	c=1 d=0.99005 t=762
+lou5 mei2 	老味	c=2 d=1.96546 t=762
+lou5 mou2 	老母	c=3 d=2.94091 t=762
+lou6 	路	c=4 d=3.73261 t=762
+luk6 	六	c=2 d=1.91693 t=762
+luk6 sik1 	綠色	c=4 d=3.89698 t=762
+m4 	唔	c=5 d=3.89245 t=762
+m4 dak1 	唔得	c=1 d=0.869358 t=762
+m4 goi1 	唔該	c=2 d=1.94176 t=762
+m4 goi1 saai3 	唔該晒	c=2 d=1.90722 t=762
+m4 hai2 ge3 waa2 	唔喺嘅話	c=1 d=0.927743 t=762
+m4 hai6 	唔係	c=1 d=0.965605 t=762
+m4 hou2 	唔好	c=2 d=1.80795 t=762
+m4 sik1 	唔識	c=1 d=0.965605 t=762
+m4 tung4 	唔同	c=0 d=0.0970446 t=762
+m4 tung4 ngo5 	唔同我	c=1 d=0.97531 t=762
+maa1 mi4 	媽咪	c=1 d=0.980199 t=762
+maa3 	嘛	c=0 d=0.099005 t=762
+maa3 li1 ji1 jyun2 	嘛唎醫院	c=1 d=0.995012 t=762
+maa4 faan4 	麻煩	c=4 d=3.72075 t=762
+maa4 lei6 	麻利	c=0 d=0.0985112 t=762
+maa4 lei6 ji1 jyun2 	麻利醫院	c=2 d=1.99005 t=762
+maai4 	埋	c=2 d=1.86946 t=762
+maai4 di1 	埋啲	c=1 d=0.985112 t=762
+maan5 	晚	c=1 d=0.99005 t=762
+mak6 dau1 	麥兜	c=1 d=0.99005 t=762
+man1 	蚊	c=1 d=1 t=762
+man6 	問	c=1 d=1 t=762
+mang2 zang2 	䁅𤿆	c=1 d=0.995012 t=762
+mat1 	乜	c=3 d=2.59378 t=762
+mat1 lan2 je5 	乜撚嘢	c=1 d=0.878095 t=762
+me1 	咩	c=5 d=4.3962 t=762
+me1 aa1 	咩吖	c=1 d=0.873716 t=762
+me1 tong4 	咩堂	c=1 d=1 t=762
+me1 zou6 tai4 	咩做題	c=1 d=0.960789 t=762
+me2 zoek6 	歪着	c=1 d=1 t=762
+mei6 	味	c=1 d=1 t=762
+mei6 	未	c=4 d=3.59835 t=762
+mei6 fan1 fu1 	未婚夫	c=1 d=1 t=762
+mong4 gei3 	忘記	c=1 d=0.995012 t=762
+mong4 nin4 lyun2 	忘年戀	c=1 d=0.995012 t=762
+mou4 	毋	c=1 d=0.860708 t=762
+mou4 	無	c=1 d=0.843665 t=762
+mou4 caan2 	無產	c=1 d=1 t=762
+mou4 cin2 	無錢	c=1 d=1 t=762
+mou4 gan1 	毛巾	c=1 d=1 t=762
+mou4 noi6 	無奈	c=1 d=0.955997 t=762
+mou4 waa6 ho2 syut3 	無話可說	c=1 d=0.985112 t=762
+mou5 	冇	c=6 d=4.82503 t=762
+mou5 	母	c=2 d=1.54028 t=762
+mou5 hon3 	武漢	c=1 d=0.995012 t=762
+mou5 lan2 jan4 man4 	冇撚人文	c=1 d=0.995012 t=762
+mui4 mui2 	妹妹	c=1 d=0.985112 t=762
+mun6 coeng4 	悶場	c=1 d=0.995012 t=762
+mun6 zang1 	燜熷	c=1 d=0.99005 t=762
+mut6 jau5 	沒有	c=2 d=1.94624 t=762
+naa4 zaa1 	哪吒	c=1 d=0.97531 t=762
+naa5 ci3 	那次	c=1 d=1 t=762
+naa5 go3 	那個	c=1 d=0.900325 t=762
+naa5 mo1 	那麼	c=2 d=1.97521 t=762
+naam4 jan4 dik1 	男人的	c=1 d=0.985112 t=762
+naan4 haang4 	難行	c=0 d=0.0980199 t=762
+nam2 	諗	c=1 d=0.970446 t=762
+nau1 	嬲	c=3 d=2.81651 t=762
+nau1 gaau1 	嬲交	c=1 d=0.97531 t=762
+nei5 	你	c=19 d=12.6257 t=762
+nei5 giu3 ngo5 	你叫我	c=0 d=0.0932394 t=762
+nei5 giu3 ngo5 dim2 soeng5 	你叫我點上	c=1 d=0.937067 t=762
+nei5 hai2 dou6 	你喺度	c=2 d=1.81467 t=762
+nei5 hai6 m4 hai6 	你係唔係	c=2 d=1.87017 t=762
+nei5 heoi3 	你去	c=0 d=0.195556 t=762
+nei5 heoi3 m4 heoi3 	你去唔去	c=1 d=1 t=762
+nei5 heoi3 me1 	你去咩	c=1 d=0.980199 t=762
+nei5 hou2 	你好	c=0 d=0.0995012 t=762
+nei5 hou2 jyu5 	你好與	c=1 d=1 t=762
+nei5 jau5 	你有	c=1 d=0.951229 t=762
+nei5 le1 	您呢	c=1 d=1 t=762
+nei5 lou5 	您老	c=0 d=0.0955997 t=762
+nei5 lou5 mei6 	您老未	c=1 d=0.960789 t=762
+nei5 zi1 m4 zi1 	你知唔知	c=1 d=0.970446 t=762
+ng5 	五	c=1 d=1 t=762
+ng6 	嗯	c=1 d=0.937067 t=762
+ngaan5 leoi6 	眼淚	c=1 d=0.99005 t=762
+ngau4 laan1 	牛欄	c=1 d=0.995012 t=762
+ngau4 naam5 	牛腩	c=1 d=1 t=762
+ngo5 	我	c=21 d=12.5416 t=762
+ngo5 dik1 	我的	c=1 d=0.995012 t=762
+ngo5 dou1 	我都	c=0 d=0.0995012 t=762
+ngo5 dou1 bong1 m4 dou2 nei5 wo3 	我都幫唔倒你喎	c=1 d=1 t=762
+ngo5 jau5 	我有	c=1 d=0.869358 t=762
+ngo5 m4 zi1 	我唔知	c=1 d=0.847894 t=762
+ngo5 tai2 	我睇	c=0 d=0.0995012 t=762
+ngo5 tai2 tai2 	我睇睇	c=1 d=1 t=762
+ngo5 wui2 	我會	c=1 d=0.995012 t=762
+ngo5 zan1 hai6 	我真係	c=1 d=0.99005 t=762
+ngong6 gau1 	戇鳩	c=1 d=0.99005 t=762
+ni1 go3 	呢個	c=2 d=1.86181 t=762
+ni1 go3 	哩個	c=1 d=0.985112 t=762
+noi6 	耐	c=1 d=0.99005 t=762
+noi6 gyun3 	內眷	c=1 d=0.99005 t=762
+oi3 nei5 	愛你	c=1 d=0.980199 t=762
+ok3 	惡	c=1 d=0.995012 t=762
+paang5 me1 	棒咩	c=1 d=0.99005 t=762
+pan4 fu2 	貧苦	c=1 d=0.970446 t=762
+pan4 fu3 	貧富	c=1 d=0.97531 t=762
+pang4 	憑	c=2 d=1.98012 t=762
+pang4 jau5 	朋友	c=1 d=0.995012 t=762
+pe1 gan2 	啤緊	c=0 d=0.099005 t=762
+pi1 dim2 	P點	c=1 d=0.794534 t=762
+ping4 	平	c=1 d=0.995012 t=762
+ping4 man4 	平民	c=1 d=1 t=762
+po3 gaai2 	破解	c=1 d=0.99005 t=762
+saai3 	晒	c=0 d=0.0995012 t=762
+saai3 si4 gaan3 	晒時間	c=1 d=1 t=762
+saam1 	三	c=1 d=0.995012 t=762
+saam1 	衫	c=1 d=0.985112 t=762
+saan2 gwong1 	散光	c=1 d=0.790571 t=762
+saang1 	生	c=1 d=0.873716 t=762
+saang1 sing4 	生成	c=1 d=1 t=762
+sai1 gung3 	西貢	c=1 d=0.99005 t=762
+sam1 	心	c=4 d=3.94556 t=762
+sam1 jap6 	深入	c=1 d=0.980199 t=762
+san4 mo1 	神魔	c=1 d=0.99005 t=762
+sap6 nin4 	十年	c=1 d=1 t=762
+sau2 tou3 	手套	c=1 d=1.06362 t=762
+sau2 tou3 uk1 di1 ngo5 	手套屋啲我	c=1 d=0.985112 t=762
+se2 	寫	c=1 d=0.985112 t=762
+sei2 mong4 	死亡	c=1 d=0.995012 t=762
+seoi1 	需	c=0 d=0.0980199 t=762
+seoi1 jiu3 	需要	c=0 d=0.0980199 t=762
+seoi1 m4 seoi1 jiu3 	需唔需要	c=1 d=0.985112 t=762
+seoi1 neoi2 	衰女	c=1 d=1 t=762
+seoi2 	水	c=1 d=1 t=762
+seoi3 jyut6 	歲月	c=1 d=0.965605 t=762
+seon6 lou6 	順路	c=1 d=0.995012 t=762
+si1 	思	c=1 d=0.995012 t=762
+si1 lou6 	絲路	c=1 d=0.99005 t=762
+si1 man4 	斯文	c=1 d=1 t=762
+si4 gaan3 	時間	c=1 d=1.05073 t=762
+si6 	是	c=5 d=4.56935 t=762
+sik1 	識	c=1 d=0.918512 t=762
+sik1 cing4 	色情	c=1 d=1 t=762
+sik1 fan1 	識分	c=1 d=0.985112 t=762
+sik6 faan6 	食飯	c=2 d=1.78295 t=762
+sik6 gan2 faan6 	食緊飯	c=1 d=0.965605 t=762
+sim2 	閃	c=3 d=2.89272 t=762
+sin1 	先	c=1 d=0.97531 t=762
+sin1 saang1 	先生	c=1 d=1 t=762
+sin3 	搧	c=1 d=0.995012 t=762
+sin3 	線	c=1 d=1 t=762
+sing4 	成	c=1 d=0.985112 t=762
+sing4 bun2 	成本	c=1 d=0.995012 t=762
+sing4 cyun4 	成全	c=2 d=1.98506 t=762
+sing6 	剩	c=1 d=0.965605 t=762
+siu1 duk6 	消毒	c=1 d=0.995012 t=762
+siu2 	小	c=2 d=1.98012 t=762
+siu2 ji1 	小姨	c=1 d=0.923116 t=762
+so2 	所	c=1 d=0.985112 t=762
+so2 zyu6 	鎖住	c=1 d=0.995012 t=762
+soeng1 sam1 	傷心	c=1 d=1 t=762
+soeng2 	想	c=2 d=1.81956 t=762
+soeng6 nin2 	上年	c=1 d=0.970446 t=762
+sou3 baa2 	掃把	c=1 d=0.980199 t=762
+sou3 zi3 	素志	c=1 d=1 t=762
+suk6 	熟	c=1 d=0.904837 t=762
+sung2 jung2 	慫恿	c=1 d=1 t=762
+syu1 jap6 faat3 	輸入法	c=1 d=0.895834 t=762
+syu1 min2 jyu5 	書面語	c=4 d=3.92148 t=762
+taa1 	她	c=3 d=2.6472 t=762
+taa1 je5 si6 	她野事	c=1 d=0.882497 t=762
+taa1 mun4 	他們	c=1 d=0.927743 t=762
+taam4 	痰	c=1 d=1 t=762
+tai1 kap1 	梯級	c=2 d=1.98511 t=762
+tai2 	睇	c=0 d=0.0995012 t=762
+tai2 haa5 	睇下	c=1 d=0.995012 t=762
+tai4 kap6 	提及	c=1 d=0.980199 t=762
+teng1 dou2 	聽到	c=1 d=0.99005 t=762
+tim4 tim4 hyun1 	甜甜圈	c=1 d=0.995012 t=762
+tin1 coi4 	天才	c=2 d=1.99005 t=762
+ting3 	聽	c=10 d=9.32255 t=762
+ting3 hoi2 long6 	聽海浪	c=1 d=0.995012 t=762
+tung4 hok6 	同學	c=1 d=0.878095 t=762
+tung4 maai4 	同埋	c=3 d=2.8077 t=762
+tung4 nei5 	同你	c=1 d=0.798516 t=762
+tyun4 paai3 	團派	c=1 d=1 t=762
+uk1 	屋	c=0 d=0.0980199 t=762
+uk1 zyun3 	屋轉	c=1 d=1 t=762
+waa6 	話	c=1 d=1 t=762
+waan1 zai2 	灣仔	c=2 d=1.95551 t=762
+waan2 	玩	c=1 d=0.995012 t=762
+wai3 	喂	c=2 d=1.89489 t=762
+wai4 mong4 	遺忘	c=1 d=1 t=762
+wai4 syu1 	遺書	c=1 d=0.909373 t=762
+wan2 	搵	c=1 d=1 t=762
+wan6 hap6 jing4 	混合型	c=1 d=0.97531 t=762
+wi1 pe1 	喴啤	c=1 d=1 t=762
+wo3 	喎	c=1 d=1.09451 t=762
+wo4 gaai2 	和解	c=1 d=0.951229 t=762
+wu1 jing1 	烏蠅	c=1 d=0.985112 t=762
+wui5 	會	c=0 d=0.0995012 t=762
+wui5 faat3 sang1 me1 	會發生咩	c=1 d=1 t=762
+zaak3 jam6 	責任	c=1 d=0.995012 t=762
+zaan3 tung4 	贊同	c=1 d=1 t=762
+zak1 hai6 	則係	c=1 d=0.985112 t=762
+zan1 dik1 	真的	c=1 d=0.97531 t=762
+zan1 hai6 	真係	c=1 d=0.927743 t=762
+zau6 	就	c=3 d=2.77605 t=762
+zau6 hai6 	就係	c=1 d=0.951229 t=762
+ze2 mui6 	姐妹	c=1 d=0.923116 t=762
+ze2 ze2 	姐姐	c=1 d=0.99005 t=762
+ze6 ze6 	謝謝	c=1 d=0.995012 t=762
+zeoi1 	追	c=4 d=3.86764 t=762
+zeoi3 	最	c=2 d=1.87564 t=762
+zeoi3 	醉	c=1 d=1.07822 t=762
+zeoi3 mei1 	最尾	c=1 d=0.955997 t=762
+zeoi3 naan4 	最難	c=1 d=0.985112 t=762
+zeoi3 naan4 haang4 	醉難行	c=1 d=0.985112 t=762
+zeon3 	俊	c=1 d=0.995012 t=762
+zi1 	之	c=2 d=1.92244 t=762
+zi1 dou3 	知道	c=1 d=0.869358 t=762
+zi1 hau6 	之後	c=1 d=0.932394 t=762
+zi1 wun4 	支援	c=1 d=0.99005 t=762
+zi2 	子	c=3 d=2.52308 t=762
+zi2 ho2 ji5 	只可以	c=1 d=0.960789 t=762
+zi2 jau5 	只有	c=2 d=1.91285 t=762
+zi2 mui2 	姊妹	c=1 d=0.980199 t=762
+zi3 ming4 	志明	c=2 d=1.89843 t=762
+zi6 	字	c=2 d=1.86321 t=762
+zi6 gei2 	自己	c=2 d=1.84706 t=762
+zik1 hai6 	即係	c=2 d=1.94099 t=762
+zik6 zip3 	直接	c=1 d=0.941765 t=762
+zing6 hai6 	淨係	c=1 d=0.960789 t=762
+zit3 	節	c=1 d=0.965605 t=762
+zo2 	咗	c=1 d=1 t=762
+zo6 	座	c=4 d=3.86001 t=762
+zou2 	早	c=1 d=0.97531 t=762
+zou2 dau2 	早抖	c=1 d=1 t=762
+zou2 san4 	早晨	c=1 d=1 t=762
+zou6 	做	c=2 d=1.96561 t=762
+zou6 gan2 	做緊	c=2 d=1.82335 t=762
+zou6 mei6 	做未	c=1 d=0.891366 t=762
+zou6 tai4 	做題	c=0 d=0.0955997 t=762
+zung1 	中	c=2 d=1.99501 t=762
+zung1 cau1 	中秋	c=1 d=1 t=762
+zung1 gwok3 	中國	c=1 d=1 t=762
+zung1 man2 	中文	c=1 d=0.955997 t=762
+zung1 sam1 	中心	c=0 d=0.0980199 t=762
+zung6 	重	c=1 d=1 t=762
+zung6 jiu3 	仲要	c=1 d=0.995012 t=762
+zung6 si6 	重視	c=1 d=1 t=762
+zyu3 ji3 si6 hong6 	注意事項	c=1 d=1 t=762

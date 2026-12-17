@@ -8,7 +8,14 @@ hl.monitor({
 	mode = "highres@highrr",
 	position = "auto",
 	scale = "auto",
-	bitdepth = 10
+	bitdepth = 10,
+	-- cm = "hdr",
+	sdr_eotf = "gamma22",
+	supports_wide_color = 1,
+	supports_hdr = 1,
+	-- sdrbrightness = 4,
+	sdr_min_luminance = 0,
+	sdr_max_luminance = 370,
 })
 
 
@@ -115,6 +122,6 @@ hl.config({
 -- 		error_position = 1,
 -- 		-- log_damage = true,
 -- 		-- damage_blink = true,
--- 		full_cm_proto = true,
+		full_cm_proto = true,
 	}
 })

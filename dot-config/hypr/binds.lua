@@ -115,7 +115,7 @@ hl.bind("CTRL + ALT + Escape", hl.dsp.exec_cmd("hyprctl kill"))
 hl.bind("CTRL + " .. mod .. " + SHIFT + R", hl.dsp.exec_cmd("hyprctl reload"))
 
 -- restart bar
-hl.bind("CTRL + " .. mod .. " + Escape", hl.dsp.exec_cmd("qs ipc call qs reload false || qs"))
+hl.bind("CTRL + " .. mod .. " + Escape", hl.dsp.exec_cmd("qs ipc call qs reload false || just -f ~/.config/quickshell/qml_plugin/justfile run release"))
 
 -- reload wall
 hl.bind(mod .. " + ALT + B",

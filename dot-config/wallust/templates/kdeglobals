@@ -24,118 +24,121 @@ IntensityAmount=0
 IntensityEffect=0
 
 [Colors:Button]
-BackgroundAlternate={{background}}
-BackgroundNormal={{background}}
-DecorationFocus={{color2}}
-DecorationHover={{color3}}
-ForegroundActive={{foreground}}
-ForegroundInactive={{color4}}
-ForegroundLink={{color5}}
-ForegroundNegative={{color6}}
-ForegroundNeutral={{color7}}
-ForegroundNormal={{foreground}}
-ForegroundPositive={{color8}}
-ForegroundVisited={{color9}}
+BackgroundAlternate={{background | rgb}}
+BackgroundNormal={{color0 | rgb}}
+DecorationFocus={{color2 | rgb}}
+DecorationHover={{color3 | rgb}}
+ForegroundActive={{foreground | rgb}}
+ForegroundInactive={{color8 | rgb}}
+ForegroundLink={{color5 | rgb}}
+ForegroundNegative={{color1 | rgb}}
+ForegroundNeutral={{color3 | rgb}}
+ForegroundNormal={{foreground | rgb}}
+ForegroundPositive={{color2 | rgb}}
+ForegroundVisited={{color9 | rgb}}
 
 [Colors:Complementary]
-BackgroundAlternate=30,87,116
-BackgroundNormal=42,46,50
-DecorationFocus=61,174,233
-DecorationHover=61,174,233
-ForegroundActive=61,174,233
-ForegroundInactive=161,169,177
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
-ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+BackgroundAlternate={{color0 | rgb}}
+BackgroundNormal={{background | rgb}}
+DecorationFocus={{color2 | rgb}}
+DecorationHover={{color3 | rgb}}
+ForegroundActive={{foreground | rgb}}
+ForegroundInactive={{color8 | rgb}}
+ForegroundLink={{color5 | rgb}}
+ForegroundNegative={{color1 | rgb}}
+ForegroundNeutral={{color3 | rgb}}
+ForegroundNormal={{foreground | rgb}}
+ForegroundPositive={{color2 | rgb}}
+ForegroundVisited={{color9 | rgb}}
 
 [Colors:Header]
-BackgroundAlternate=42,46,50
-BackgroundNormal=49,54,59
-DecorationFocus=61,174,233
-DecorationHover=61,174,233
-ForegroundActive=61,174,233
-ForegroundInactive=161,169,177
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
-ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+BackgroundAlternate={{background | rgb}}
+BackgroundNormal={{color0 | rgb}}
+DecorationFocus={{color2 | rgb}}
+DecorationHover={{color3 | rgb}}
+ForegroundActive={{foreground | rgb}}
+ForegroundInactive={{color8 | rgb}}
+ForegroundLink={{color5 | rgb}}
+ForegroundNegative={{color1 | rgb}}
+ForegroundNeutral={{color3 | rgb}}
+ForegroundNormal={{foreground | rgb}}
+ForegroundPositive={{color2 | rgb}}
+ForegroundVisited={{color9 | rgb}}
 
 [Colors:Header][Inactive]
-BackgroundAlternate=49,54,59
-BackgroundNormal=42,46,50
-DecorationFocus=61,174,233
-DecorationHover=61,174,233
-ForegroundActive=61,174,233
-ForegroundInactive=161,169,177
-ForegroundLink=29,153,243
-ForegroundNegative=218,68,83
-ForegroundNeutral=246,116,0
-ForegroundNormal=252,252,252
-ForegroundPositive=39,174,96
-ForegroundVisited=155,89,182
+BackgroundAlternate={{color0 | rgb}}
+BackgroundNormal={{background | rgb}}
+DecorationFocus={{color2 | rgb}}
+DecorationHover={{color3 | rgb}}
+ForegroundActive={{foreground | rgb}}
+ForegroundInactive={{color8 | rgb}}
+ForegroundLink={{color5 | rgb}}
+ForegroundNegative={{color1 | rgb}}
+ForegroundNeutral={{color3 | rgb}}
+ForegroundNormal={{color8 | rgb}}
+ForegroundPositive={{color2 | rgb}}
+ForegroundVisited={{color9 | rgb}}
 
 [Colors:Selection]
-BackgroundAlternate={{color10}}
-BackgroundNormal={{color2}}
-DecorationFocus={{color2}}
-DecorationHover={{color3}}
-ForegroundActive={{foreground}}
-ForegroundInactive={{color4}}
-ForegroundLink={{color11}}
-ForegroundNegative={{color6}}
-ForegroundNeutral={{color7}}
-ForegroundNormal={{foreground}}
-ForegroundPositive={{color8}}
-ForegroundVisited={{color12}}
+BackgroundAlternate={{color4 | rgb}}
+BackgroundNormal={{color4 | rgb}}
+DecorationFocus={{color4 | rgb}}
+DecorationHover={{color3 | rgb}}
+ForegroundActive={{background | rgb}}
+ForegroundInactive={{color8 | rgb}}
+ForegroundLink={{color11 | rgb}}
+ForegroundNegative={{color1 | rgb}}
+ForegroundNeutral={{color3 | rgb}}
+ForegroundNormal={{background | rgb}}
+ForegroundPositive={{color2 | rgb}}
+ForegroundVisited={{color12 | rgb}}
 
 [Colors:Tooltip]
-BackgroundAlternate={{background}}
-BackgroundNormal={{background}}
-DecorationFocus={{color2}}
-DecorationHover={{color3}}
-ForegroundActive={{foreground}}
-ForegroundInactive={{color4}}
-ForegroundLink={{color5}}
-ForegroundNegative={{color6}}
-ForegroundNeutral={{color7}}
-ForegroundNormal={{foreground}}
-ForegroundPositive={{color8}}
-ForegroundVisited={{color9}}
+BackgroundAlternate={{background | rgb}}
+BackgroundNormal={{color0 | rgb}}
+DecorationFocus={{color2 | rgb}}
+DecorationHover={{color3 | rgb}}
+ForegroundActive={{foreground | rgb}}
+ForegroundInactive={{color8 | rgb}}
+ForegroundLink={{color5 | rgb}}
+ForegroundNegative={{color1 | rgb}}
+ForegroundNeutral={{color3 | rgb}}
+ForegroundNormal={{foreground | rgb}}
+ForegroundPositive={{color2 | rgb}}
+ForegroundVisited={{color9 | rgb}}
 
 [Colors:View]
-BackgroundAlternate={{background}}
-BackgroundNormal={{background}}
-DecorationFocus={{color2}}
-DecorationHover={{color3}}
-ForegroundActive={{foreground}}
-ForegroundInactive={{color4}}
-ForegroundLink={{color5}}
-ForegroundNegative={{color6}}
-ForegroundNeutral={{color7}}
-ForegroundNormal={{foreground}}
-ForegroundPositive={{color8}}
-ForegroundVisited={{color12}}
+BackgroundAlternate={{color0 | rgb}}
+BackgroundNormal={{background | rgb}}
+DecorationFocus={{color2 | rgb}}
+DecorationHover={{color3 | rgb}}
+ForegroundActive={{foreground | rgb}}
+ForegroundInactive={{color8 | rgb}}
+ForegroundLink={{color5 | rgb}}
+ForegroundNegative={{color1 | rgb}}
+ForegroundNeutral={{color3 | rgb}}
+ForegroundNormal={{foreground | rgb}}
+ForegroundPositive={{color2 | rgb}}
+ForegroundVisited={{color12 | rgb}}
 
 [Colors:Window]
-BackgroundAlternate={{background}}
-BackgroundNormal={{background}}
-DecorationFocus={{color2}}
-DecorationHover={{color3}}
-ForegroundActive={{foreground}}
-ForegroundInactive={{color4}}
-ForegroundLink={{color5}}
-ForegroundNegative={{color6}}
-ForegroundNeutral={{color7}}
-ForegroundNormal={{foreground}}
-ForegroundPositive={{color8}}
-ForegroundVisited={{color9}}
+BackgroundAlternate={{color0 | rgb}}
+BackgroundNormal={{background | rgb}}
+DecorationFocus={{color2 | rgb}}
+DecorationHover={{color3 | rgb}}
+ForegroundActive={{foreground | rgb}}
+ForegroundInactive={{color8 | rgb}}
+ForegroundLink={{color5 | rgb}}
+ForegroundNegative={{color1 | rgb}}
+ForegroundNeutral={{color3 | rgb}}
+ForegroundNormal={{foreground | rgb}}
+ForegroundPositive={{color2 | rgb}}
+ForegroundVisited={{color9 | rgb}}
 
 [General]
+ColorScheme=Wallust
+Name=Wallust
+shadeSortColumn=true
 XftHintStyle=hintslight
 XftSubPixel=none
 fixed=JetBrains Mono,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
@@ -148,6 +151,8 @@ TerminalService=alacritty.desktop
 
 [KDE]
 LookAndFeelPackage=org.kde.breezedark.desktop
+contrast=4
+widgetStyle=kvantum
 
 [KFileDialog Settings]
 Allow Expansion=false
@@ -174,10 +179,10 @@ ScaleFactor=1.5
 ScreenScaleFactors=HDMI-0=1.5;DP-0=1.5;DP-1=1.5;DP-2=1.5;DP-3=1.5;DP-4=1.5;DP-5=1.5;
 
 [WM]
-activeBackground={{background}}
-activeBlend={{background}}
-activeForeground={{foreground}}
+activeBackground={{background | rgb}}
+activeBlend={{background | rgb}}
+activeForeground={{foreground | rgb}}
 activeFont=Inter,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
-inactiveBackground={{background}}
-inactiveBlend={{background}}
-inactiveForeground={{color4}}
+inactiveBackground={{background | rgb}}
+inactiveBlend={{background | rgb}}
+inactiveForeground={{color8 | rgb}}

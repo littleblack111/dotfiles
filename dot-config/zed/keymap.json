@@ -581,18 +581,6 @@
 		},
 	},
 	{
-		"context": "ContextStrip",
-		"bindings": {
-			"ctrl-j": "agent::FocusDown",
-		},
-	},
-	{
-		"context": "ContextStrip",
-		"bindings": {
-			"ctrl-k": "agent::FocusUp",
-		},
-	},
-	{
 		"context": "(Editor && showing_completions)",
 		"bindings": {
 			"enter": "editor::Newline",
@@ -800,18 +788,18 @@
 			"space a": null,
 		},
 	},
-	{
-		"context": "!ContextEditor > (Editor && (vim_mode == helix_normal || vim_mode == helix_select))",
-		"bindings": {
-			"shift-i": "assistant::InlineAssist",
-		},
-	},
-	{
-		"context": "(Terminal && (vim_mode == helix_normal || vim_mode == helix_select))",
-		"bindings": {
-			"shift-i": "assistant::InlineAssist",
-		},
-	},
+	// {
+	// 	"context": "!ContextEditor > Editor && (vim_mode == helix_normal || vim_mode == helix_select)",
+	// 	"bindings": {
+	// 		"shift-i": "assistant::InlineAssist",
+	// 	},
+	// },
+	// {
+	// 	"context": "(Terminal && (vim_mode == helix_normal || vim_mode == helix_select))",
+	// 	"bindings": {
+	// 		"shift-i": "assistant::InlineAssist",
+	// 	},
+	// },
 	{
 		"context": "Terminal",
 		"bindings": {
@@ -950,76 +938,88 @@
 			"ctrl-f": "search::FocusSearch",
 		},
 	},
- {
-  "context": "Pane",
-  "bindings": {
-   "ctrl-w": "pane::CloseActiveItem"
-  }
- },
- {
-  "context": "ProjectPanel",
-  "bindings": {
-   "ctrl-shift-v": "project_panel::Paste"
-  }
- },
- {
-  "context": "ProjectPanel",
-  "unbind": {
-   "ctrl-v": "project_panel::Paste"
-  }
- },
- {
-  "context": "Editor",
-  "bindings": {
-   "ctrl-shift-v": "editor::Paste"
-  }
- },
- {
-  "context": "Editor",
-  "unbind": {
-   "ctrl-v": "editor::Paste"
-  }
- },
- {
-  "context": "(vim_mode == helix_normal || vim_mode == helix_select) && !menu",
-  "bindings": {
-   "space g b": "git::Blame"
-  }
- },
- {
-  "context": "Editor",
-  "unbind": {
-   "alt-g b": "git::Blame"
-  }
- },
- {
-  "context": "Editor && showing_completions",
-   "bindings": {
-   "ctrl-y": "editor::ConfirmCompletionInsert"
-  }
- },
- {
-  "context": "Editor && showing_completions",
-  "unbind": {
-   "tab": "editor::ComposeCompletion"
-  }
- },
- {
-  "context": "Picker > Editor",
-  "bindings": {
-   "ctrl-y": "picker::ConfirmCompletion"
-  }
- },
- {
-  "context": "Picker > Editor",
-  "unbind": {
-   "tab": "picker::ConfirmCompletion"
-  }
- },
- {
-  "context": "!Terminal",
-  "unbind": {
-   "ctrl-shift-c": "collab_panel::ToggleFocus"
-  }
- }
+	{
+		"context": "Pane",
+		"bindings": {
+			"ctrl-w": "pane::CloseActiveItem",
+		},
+	},
+	{
+		"context": "ProjectPanel",
+		"bindings": {
+			"ctrl-shift-v": "project_panel::Paste",
+		},
+	},
+	{
+		"context": "ProjectPanel",
+		"unbind": {
+			"ctrl-v": "project_panel::Paste",
+		},
+	},
+	{
+		"context": "Editor",
+		"bindings": {
+			"ctrl-shift-v": "editor::Paste",
+		},
+	},
+	{
+		"context": "Editor",
+		"unbind": {
+			"ctrl-v": "editor::Paste",
+		},
+	},
+	{
+		"context": "(vim_mode == helix_normal || vim_mode == helix_select) && !menu",
+		"bindings": {
+			"space g b": "git::Blame",
+		},
+	},
+	{
+		"context": "Editor",
+		"unbind": {
+			"alt-g b": "git::Blame",
+		},
+	},
+	{
+		"context": "Editor && showing_completions",
+		"bindings": {
+			"ctrl-y": "editor::ConfirmCompletionInsert",
+		},
+	},
+	{
+		"context": "Editor && showing_completions",
+		"unbind": {
+			"tab": "editor::ComposeCompletion",
+		},
+	},
+	{
+		"context": "Picker > Editor",
+		"bindings": {
+			"ctrl-y": "picker::ConfirmCompletion",
+		},
+	},
+	{
+		"context": "Picker > Editor",
+		"unbind": {
+			"tab": "picker::ConfirmCompletion",
+		},
+	},
+	{
+		"context": "!Terminal",
+		"unbind": {
+			"ctrl-shift-c": "collab_panel::ToggleFocus",
+		},
+	},
+	{
+		"context": "(vim_mode == helix_normal || vim_mode == helix_select) && !menu",
+		"bindings": {
+			"y": "editor::Copy",
+		},
+	},
+	{
+		"context": "(vim_mode == helix_normal || vim_mode == helix_select) && !menu",
+		"unbind": {
+			"space y": "editor::Copy",
+		},
+	},
 ]

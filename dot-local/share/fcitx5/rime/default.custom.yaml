@@ -8,3 +8,5 @@ patch:
     Control_R: noop
     Caps_Lock: noop
     Eisu_toggle: noop
+  switcher/hotkeys:
+    - F4

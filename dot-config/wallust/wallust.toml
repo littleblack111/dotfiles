@@ -32,8 +32,16 @@ kdeglobal.template = "kdeglobals"
 kdeglobal.target = "~/.config/kdeglobals"
 
 kvantum.template = "kvantum.kvconfig"
-# kvantum.target = "~/.config/Kvantum/wallust/wallust.kvconfig"
-kvantum.target = "~/.config/Kvantum/KvArcDark#/KvArcDark#.kvconfig"
+kvantum.target = "~/.config/Kvantum/wallust/wallust.kvconfig"
+# kvantum.target = "~/.config/Kvantum/KvArcDark#/KvArcDark#.kvconfig"
+
+kvantum_svg.template = "kvantum.svg"
+kvantum_svg.target = "~/.config/Kvantum/wallust/wallust.svg"
+
+qt5.template = "qtct-colors.conf"
+qt5.target = "~/.config/qt5ct/colors/wallust.conf"
+qt6.template = "qtct-colors.conf"
+qt6.target = "~/.config/qt6ct/colors/wallust.conf"
 
 pywal.template = "pywal.json"
 pywal.target = "~/.cache/wal/colors.json"
@@ -85,3 +93,8 @@ fcitx5panel.target = "~/.local/share/fcitx5/themes/wallust/panel.svg"
 
 obsidian.template = "obsidian.css"
 obsidian.target = "~/Documents/Obsidian Vault/.obsidian/snippets/wallust.css"
+
+gtk3.template = "gtk3.css"
+gtk3.target = "~/.config/gtk-3.0/gtk.css"
+gtk4.template = "gtk4.css"
+gtk4.target = "~/.config/gtk-4.0/gtk.css"

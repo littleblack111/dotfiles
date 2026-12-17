@@ -243,6 +243,7 @@
 	// },
 	"group/small-utils": {
 		"modules": [
+			"clock",
 			"custom/ac",
 			"custom/gpu-screen-recorder",
 			"custom/toggle-mic",

@@ -1,0 +1,98 @@
+@define-color accent_color {{color4}};
+@define-color accent_bg_color {{color4}};
+@define-color accent_fg_color {{background}};
+
+@define-color destructive_color {{color1}};
+@define-color destructive_bg_color {{color1}};
+@define-color destructive_fg_color {{background}};
+
+@define-color success_color {{color2}};
+@define-color success_bg_color {{color2}};
+@define-color success_fg_color {{background}};
+
+@define-color warning_color {{color3}};
+@define-color warning_bg_color {{color3}};
+@define-color warning_fg_color {{background}};
+
+@define-color error_color {{color1}};
+@define-color error_bg_color {{color1}};
+@define-color error_fg_color {{background}};
+
+@define-color window_bg_color rgba({{background | rgb}}, 0.85);
+@define-color window_fg_color {{foreground}};
+
+@define-color view_bg_color rgba({{color0 | rgb}}, 0.40);
+@define-color view_fg_color {{foreground}};
+
+@define-color headerbar_bg_color rgba({{color0 | rgb}}, 0.55);
+@define-color headerbar_fg_color {{foreground}};
+@define-color headerbar_border_color rgba({{color8 | rgb}}, 0.35);
+@define-color headerbar_backdrop_color rgba({{background | rgb}}, 0.75);
+@define-color headerbar_shade_color rgba(0, 0, 0, 0.36);
+
+@define-color card_bg_color rgba({{color0 | rgb}}, 0.50);
+@define-color card_fg_color {{foreground}};
+@define-color card_shade_color rgba(0, 0, 0, 0.36);
+
+@define-color dialog_bg_color rgba({{background | rgb}}, 0.92);
+@define-color dialog_fg_color {{foreground}};
+
+@define-color popover_bg_color rgba({{color0 | rgb}}, 0.92);
+@define-color popover_fg_color {{foreground}};
+
+@define-color sidebar_bg_color rgba({{color0 | rgb}}, 0.45);
+@define-color sidebar_fg_color {{foreground}};
+@define-color sidebar_backdrop_color rgba({{background | rgb}}, 0.60);
+@define-color sidebar_shade_color rgba(0, 0, 0, 0.25);
+
+@define-color secondary_sidebar_bg_color rgba({{color0 | rgb}}, 0.35);
+@define-color secondary_sidebar_fg_color {{foreground}};
+@define-color secondary_sidebar_backdrop_color rgba({{background | rgb}}, 0.50);
+
+:root {
+	--accent-bg-color: {{color4}};
+	--accent-fg-color: {{background}};
+	--accent-color: {{color4}};
+
+	--destructive-bg-color: {{color1}};
+	--destructive-fg-color: {{background}};
+	--destructive-color: {{color1}};
+
+	--success-bg-color: {{color2}};
+	--success-fg-color: {{background}};
+	--success-color: {{color2}};
+
+	--warning-bg-color: {{color3}};
+	--warning-fg-color: {{background}};
+	--warning-color: {{color3}};
+
+	--error-bg-color: {{color1}};
+	--error-fg-color: {{background}};
+	--error-color: {{color1}};
+
+	--window-bg-color: rgba({{background | rgb}}, 0.85);
+	--window-fg-color: {{foreground}};
+
+	--view-bg-color: rgba({{color0 | rgb}}, 0.40);
+	--view-fg-color: {{foreground}};
+
+	--headerbar-bg-color: rgba({{color0 | rgb}}, 0.55);
+	--headerbar-fg-color: {{foreground}};
+	--headerbar-backdrop-color: rgba({{background | rgb}}, 0.75);
+
+	--card-bg-color: rgba({{color0 | rgb}}, 0.50);
+	--card-fg-color: {{foreground}};
+
+	--dialog-bg-color: rgba({{background | rgb}}, 0.92);
+	--dialog-fg-color: {{foreground}};
+
+	--popover-bg-color: rgba({{color0 | rgb}}, 0.92);
+	--popover-fg-color: {{foreground}};
+
+	--sidebar-bg-color: rgba({{color0 | rgb}}, 0.45);
+	--sidebar-fg-color: {{foreground}};
+	--sidebar-backdrop-color: rgba({{background | rgb}}, 0.60);
+
+	--secondary-sidebar-bg-color: rgba({{color0 | rgb}}, 0.35);
+	--secondary-sidebar-fg-color: {{foreground}};
+}

@@ -1,0 +1,25 @@
+patch:
+  "speller/algebra/+":
+    - derive/^n(?!g)/l/
+    - derive/^ng([aeiou])/$1/
+    - derive/^([aeiou])/ng$1/
+    - derive/^(g|k)wo/$1o/
+    - derive/a/aa/
+    - derive/aa/a/
+    - derive/n$/ng/
+    - derive/ng$/n/
+    - derive/t$/k/
+    - derive/k$/t/
+    - derive/m$/ng/
+    - derive/p$/k/
+    - derive/ing$/eng/
+    - derive/eng$/ing/
+    - derive/im$/em/
+    - derive/em$/im/
+  "key_binder/bindings/+":
+    - { when: has_menu, accept: Control+h, send: Up }
+    - { when: has_menu, accept: Control+l, send: Down }
+    - { when: has_menu, accept: Control+k, send: Page_Up }
+    - { when: has_menu, accept: Control+j, send: Page_Down }
+    - { when: always, accept: "Control+space", toggle: ascii_mode }
+  switches/@0/reset: 1

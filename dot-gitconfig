@@ -30,8 +30,6 @@
 [rebase]
 	autosquash = true
 	updateRefs = true
-[core]
-	sshCommand = ssh -p 2002
 [merge]
 	ff = false
 	conflictStyle = "diff3"

@@ -18,6 +18,7 @@ hl.env("VDPAU_DRIVER", "nvidia")
 hl.env("NVD_BACKEND", "direct")
 -- just in case if it tried to use igpu for hardware accel
 -- hl.env("AQ_DRM_DEVICES", "/dev/dri/card1:/dev/dri/card0")
+-- hl.env("AQ_NO_ATOMIC", "1")
 
 -- XDG
 hl.env("XDG_SESSION_DESKTOP", "Hyprland")
@@ -30,6 +31,7 @@ hl.env("QT_AUTO_SCREEN_SCALE_FACTOR", "1")
 hl.env("QT_QPA_PLATFORM", "wayland;xcb")
 hl.env("QT_WAYLAND_DISABLE_WINDOWDECORATION", "1")
 hl.env("QT_QPA_PLATFORMTHEME", "qt5ct:qt6ct")
+-- hl.env("QT_STYLE_OVERRIDE", "kvantum")
 -- hl.env("SDL_VIDEODRIVER", "wayland")
 hl.env("QT_ENABLE_HIGHDPI_SCALE", "1")
 -- hl.env("QT_SCALE_FACTOR", "2")

@@ -10,6 +10,59 @@
 	"proxy": "",
 	"language_models": {
 		"openai_compatible": {
+			"henry antigravity api": {
+				"api_url": "http://hk.henryni.cn:931/v1",
+				"available_models": [
+					{
+						"name": "gemini-3.1-pro-preview",
+						"max_tokens": 200000,
+						"max_output_tokens": 32000,
+						"max_completion_tokens": 200000,
+						"reasoning_effort": "max",
+						"capabilities": {
+							"tools": true,
+							"images": true,
+							"parallel_tool_calls": true,
+							"prompt_cache_key": true,
+							"chat_completions": true,
+							"interleaved_reasoning": true,
+							"max_tokens_parameter": true,
+						},
+					},
+					{
+						"name": "gemini-3.8-flash-tiered",
+						"max_tokens": 200000,
+						"max_output_tokens": 32000,
+						"max_completion_tokens": 200000,
+						"reasoning_effort": "max",
+						"capabilities": {
+							"tools": true,
+							"images": true,
+							"parallel_tool_calls": true,
+							"prompt_cache_key": true,
+							"chat_completions": true,
+							"interleaved_reasoning": true,
+							"max_tokens_parameter": true,
+						},
+					},
+					{
+						"name": "claude-opus-5-5-high",
+						"max_tokens": 200000,
+						"max_output_tokens": 32000,
+						"max_completion_tokens": 200000,
+						"reasoning_effort": "max",
+						"capabilities": {
+							"tools": true,
+							"images": true,
+							"parallel_tool_calls": true,
+							"prompt_cache_key": true,
+							"chat_completions": true,
+							"interleaved_reasoning": true,
+							"max_tokens_parameter": true,
+						},
+					},
+				],
+			},
 			"pgsgrove": {
 				"api_url": "https://api.pgsgrove.com/v1",
 				"available_models": [
@@ -31,12 +84,68 @@
 					},
 				],
 			},
+			"Gemini FastAPI": {
+				"api_url": "http://localhost:8000/v1",
+				"available_models": [
+					{
+						"name": "gemini-auto",
+						"display_name": "Gemini Auto",
+						"max_tokens": 1000000,
+						"max_output_tokens": 65536,
+						"capabilities": {
+							"tools": true,
+							"images": true,
+							"parallel_tool_calls": false,
+							"prompt_cache_key": false,
+						},
+					},
+					{
+						"name": "gemini-4-hydrogen",
+						"display_name": "Gemini 4 Hydrogen",
+						"max_tokens": 1000000,
+						"max_output_tokens": 65536,
+						"capabilities": {
+							"tools": true,
+							"images": true,
+							"parallel_tool_calls": false,
+							"prompt_cache_key": false,
+						},
+					},
+					{
+						"name": "gemini-neon",
+						"display_name": "Gemini Neon",
+						"max_tokens": 1000000,
+						"max_output_tokens": 65536,
+						"capabilities": {
+							"tools": true,
+							"images": true,
+							"parallel_tool_calls": false,
+							"prompt_cache_key": false,
+						},
+					},
+					{
+						"name": "gemini-carbon",
+						"display_name": "Gemini Carbon",
+						"max_tokens": 1000000,
+						"max_output_tokens": 65536,
+						"capabilities": {
+							"tools": true,
+							"images": true,
+							"parallel_tool_calls": false,
+							"prompt_cache_key": false,
+						},
+					},
+				],
+			},
 		},
 	},
 	"format_on_save": "on",
 	"languages": {},
 	"agent_servers": {
-		"kilo": {
+		"antigravity-acp": {
+   "type": "registry"
+  },
+  "kilo": {
 			"default_config_options": {
 				"mode": "orchestrator",
 				"model": "kilo/kilo-auto/free",
@@ -166,17 +275,20 @@
 	"cursor_shape": "bar",
 	"relative_line_numbers": "wrapped",
 	"agent": {
+		"sandbox_permissions": {
+			"allow_all_hosts": true,
+		},
 		"enable_feedback": false,
 		"profiles": {
-   "minimal": {
-    "name": "Minimal",
-    "tools": {
-     "write_file": false
-    },
-    "enable_all_context_servers": false,
-    "context_servers": {}
-   }
-  },
+			"minimal": {
+				"name": "Minimal",
+				"tools": {
+					"write_file": false,
+				},
+				"enable_all_context_servers": false,
+				"context_servers": {},
+			},
+		},
 		"dock": "right",
 		"tool_permissions": {
 			"tools": {
@@ -203,15 +315,14 @@
 			"default": "allow",
 		},
 		"inline_assistant_model": {
-			"provider": "copilot_chat",
-			"model": "gemini-3.1-pro-preview",
+			"provider": "henry antigravity api",
+			"model": "claude-opus-5-5-high",
 		},
 		"default_profile": "write",
 		"default_model": {
-			"effort": "max",
-			"enable_thinking": true,
-			"provider": "zed.dev",
-			"model": "gpt-6.1-sol",
+			"enable_thinking": false,
+			"provider": "copilot_chat",
+			"model": "gpt-4.1",
 		},
 		"play_sound_when_agent_done": "always",
 		"model_parameters": [],
@@ -258,5 +369,8 @@
 				"path": "/usr/bin/qmlls",
 			},
 		},
+	},
+	"cursor_animation": {
+		"enabled": true,
 	},
 }

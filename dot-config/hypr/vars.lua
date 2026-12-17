@@ -16,7 +16,8 @@ M.SCRIPTSDIR     = "$HOME/scripts"
 M.rofiexec       = "$HOME/.config/rofi/scripts"
 
 -- Files
-M.bgChangerBin   = M.SCRIPTSDIR .. "/walls/awww.sh"
+-- M.bgChangerBin   = M.SCRIPTSDIR .. "/walls/awww.sh"
+M.bgChangerBin   = "skwd-wall-v2"
 M.bgChanger      = "awww.sh"
 
 -- misc

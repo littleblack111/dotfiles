@@ -138,39 +138,80 @@ hl.plugin.dynamic_cursors.shape_rule {
 }
 
 
+-- if hl.plugin.hyprglass then
+--     local hg = hl.plugin.hyprglass
+
+--     hg.config({
+--         default_theme = "dark",
+--         default_preset = "clear",
+--         tint_color = 0x8899aa22,
+
+--         brightness = 0.9,
+--         dark = { brightness = 0.82 },
+--         light = { adaptive_boost = 0.5 },
+
+--         layers = { enabled = true },
+--     })
+
+--     -- Layer surfaces: each call whitelists the namespace and configures it
+--     hg.layer("quickshell::bar", { preset = "subtle", mask_threshold = 0.05 })
+--     hg.layer("swaync")
+--     hg.layer("quickshell:bezel", { preset = "ui", mask_threshold = 0.3 })
+--     hg.layer("debug-panel", { exclude = true })
+
+--     -- Presets
+--     hg.preset("clear", {
+--         glass_opacity = 0.8,
+--         blur_strength = 1.5,
+--         dark = { brightness = 0.7 },
+--         light = { brightness = 1.2 },
+--     })
+
+--     hg.preset("contrasted", {
+--         inherits = "high_contrast",
+--         contrast = 1.2,
+--         adaptive_dim = 1.5,
+--         dark = { tint_color = 0x02142aa9 },
+--     })
+-- end
 if hl.plugin.hyprglass then
     local hg = hl.plugin.hyprglass
 
     hg.config({
+        enabled = true,
+        manage_window_blur = false,
         default_theme = "dark",
-        default_preset = "clear",
-        tint_color = 0x8899aa22,
-
-        brightness = 0.9,
-        dark = { brightness = 0.82 },
-        light = { adaptive_boost = 0.5 },
-
-        layers = { enabled = true },
+        blur_strength = 5,
+        blur_iterations = 5,
+        refraction_strength = 1,
+        refraction_flow = 0,
+        fresnel_strength = 0,
+        specular_strength = 0,
+        bevel_size = 0,
+        edge_thickness = 0.10,
+        tint_color = 0x00000000,
+        self_sample = 0.2,
+        brightness = 1,
+        contrast = 1,
+        saturation = 1,
+        adaptive_dim = 0,
+        adaptive_boost = 0,
+        layers = {
+            enabled = false,
+            live_resample_fps = 0
+            -- mask_threshold = 0.05,
+        },
+        subsurfaces = {
+            enabled = true,
+        },
     })
 
-    -- Layer surfaces: each call whitelists the namespace and configures it
-    hg.layer("quickshell::bar", { preset = "subtle", mask_threshold = 0.05 })
-    hg.layer("swaync")
-    hg.layer("quickshell:bezel", { preset = "ui", mask_threshold = 0.3 })
-    hg.layer("debug-panel", { exclude = true })
+    hg.layer("selection", { exclude = true })
+    hg.layer("mpvpaper", { exclude = true })
 
-    -- Presets
-    hg.preset("clear", {
-        glass_opacity = 0.8,
-        blur_strength = 1.5,
-        dark = { brightness = 0.7 },
-        light = { brightness = 1.2 },
-    })
-
-    hg.preset("contrasted", {
-        inherits = "high_contrast",
-        contrast = 1.2,
-        adaptive_dim = 1.5,
-        dark = { tint_color = 0x02142aa9 },
-    })
+    -- hl.window_rule({ match = { fullscreen = true }, tag = "+hyprglass_disabled" })
+    hl.window_rule({ match = { tag = "games" }, tag = "+hyprglass_disabled" })
+    hl.window_rule({ match = { tag = "media-contents" }, tag = "+hyprglass_disabled" })
+    hl.window_rule({ match = { class = "xwaylandvideobridge" }, tag = "+hyprglass_disabled" })
+    hl.window_rule({ match = { title = "^(Annotation - Zoom)$" }, tag = "+hyprglass_disabled" })
 end

@@ -20,6 +20,8 @@
 - Do use `trash` instead of `rm`
 - Do use language's package manager to install latest version of package instead of adding manually to `package.json` or `Cargo.toml` etc.
 - Do use `bun` or whatever lock is in use for javascript based project
+- When appropriate, you can use `agy`(acp(via `agy acp` to start(blocking)), tui / other arguments or simply `agy -p <task/prompt>`) to spawn more agents
+- Do when using git, unsigned commits as my git config have auto sign
 
 ## Formatting
 - Use tab for indentation.

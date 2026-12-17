@@ -20,5 +20,6 @@ M.color12 = "rgb({{ color12 | strip }})"
 M.color13 = "rgb({{ color13 | strip }})"
 M.color14 = "rgb({{ color14 | strip }})"
 M.color15 = "rgb({{ color15 | strip }})"
+M.border_alpha = 0.5
 
 return M

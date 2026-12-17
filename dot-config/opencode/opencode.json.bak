@@ -1,0 +1,66 @@
+{
+	"$schema": "https://opencode.ai/config.json",
+	"share": "disabled",
+	"plugin": [
+		"opencode-gemini-auth@latest",
+		"opencode-mobile-notifications"
+	],
+	"snapshot": false,
+	"provider": {
+		"henryantigravity": {
+			"npm": "@ai-sdk/openai-compatible",
+			"name": "Henry Antigravity",
+			"options": {
+				"baseURL": "http://hk.henryni.cn:931/v1"
+			},
+			"models": {
+				"claude opus 5.5": {
+					"name": "claude-opus-5-5-high"
+				}
+			}
+		},
+		"gemini-fastapi": {
+			"npm": "@ai-sdk/openai-compatible",
+			"name": "Gemini FastAPI",
+			"options": {
+				"baseURL": "http://localhost:8000/v1",
+				"apiKey": "dummy"
+			},
+			"models": {
+				"gemini-auto": {
+					"name": "Gemini Auto",
+					"limit": {
+						"context": 1000000,
+						"output": 65536
+					}
+				},
+				"gemini-4-hydrogen": {
+					"name": "Gemini 4 Hydrogen",
+					"limit": {
+						"context": 1000000,
+						"output": 65536
+					}
+				},
+				"gemini-neon": {
+					"name": "Gemini Neon",
+					"limit": {
+						"context": 1000000,
+						"output": 65536
+					}
+				},
+				"gemini-carbon": {
+					"name": "Gemini Carbon",
+					"limit": {
+						"context": 1000000,
+						"output": 65536
+					}
+				}
+			}
+		}
+	},
+	"plugins": [
+		"opencode-mobile-notifications",
+		"opencode-antigravity-auth",
+		"@anthonyhaussman/opencode-agy-auth"
+	],
+}

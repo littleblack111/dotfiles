@@ -13,8 +13,8 @@ export PATH=$HOME/bin:/usr/local/bin:$PATH:~/.local/bin:~/.local/cargo/bin:$HOME
 # Extend PATH.
 #path=(~/bin $path)
 
-# plugin & customization
-source $HOME/.config/zsh/plugins-customization.zsh
+# prompt
+source $HOME/.config/zsh/prompt.zsh
 
 # alias
 source $HOME/.config/zsh/aliases.zsh
@@ -22,18 +22,17 @@ source $HOME/.config/zsh/aliases.zsh
 # utilitys
 source $HOME/.config/zsh/func.zsh
 
-# options
-source $HOME/.config/zsh/options.zsh
-
 # environments
 source $HOME/.config/zsh/env.zsh
 
+# plugin & customization
+source $HOME/.config/zsh/plugins-customization.zsh
+
+# options
+source $HOME/.config/zsh/options.zsh
+
 # keybinds
 source $HOME/.config/zsh/keybinds.zsh
-
-# prompt
-source $HOME/.config/zsh/prompt.zsh
-
 
 command_not_found_handler() {
     local pkgs cmd="$@"
@@ -69,7 +68,7 @@ command_not_found_handler() {
     return 127
 }
 
-# command not found 
+# command not found
 #command_not_found_handler() {
 #    package=$(pacman -Ssq wget | grep -x "$1")
 #    if [[ ! -z $package ]]; then
@@ -143,6 +142,11 @@ precmd() {
 # }
 #
 
-fpath+=~/.zfunc; autoload -Uz compinit; compinit
+# fpath+=~/.zfunc; autoload -Uz compinit; compinit
 
 zstyle ':completion:*' menu select
+
+
+# Vite+ bin (https://viteplus.dev)
+. "/home/system/.config/vite-plus/env"
+POWERLEVEL9K_DISABLE_CONFIGURATION_WIZARD=true

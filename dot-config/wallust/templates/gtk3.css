@@ -1,0 +1,114 @@
+window decoration {
+	margin: 0;
+	border: 0;
+}
+
+@binding-set NoEmoji {
+	unbind "<Control>semicolon";
+	unbind "<Control>period";
+}
+
+entry {
+	-gtk-key-bindings: NoEmoji;
+}
+
+textview {
+	-gtk-key-bindings: NoEmoji;
+}
+
+@define-color accent_color {{color4}};
+@define-color accent_bg_color {{color4}};
+@define-color accent_fg_color {{background}};
+
+@define-color destructive_color {{color1}};
+@define-color destructive_bg_color {{color1}};
+@define-color destructive_fg_color {{background}};
+
+@define-color success_color {{color2}};
+@define-color success_bg_color {{color2}};
+@define-color success_fg_color {{background}};
+
+@define-color warning_color {{color3}};
+@define-color warning_bg_color {{color3}};
+@define-color warning_fg_color {{background}};
+
+@define-color error_color {{color1}};
+@define-color error_bg_color {{color1}};
+@define-color error_fg_color {{background}};
+
+@define-color window_bg_color rgba({{background | rgb}}, 0.75);
+@define-color window_fg_color {{foreground}};
+
+@define-color view_bg_color rgba({{color0 | rgb}}, 0.30);
+@define-color view_fg_color {{foreground}};
+
+@define-color headerbar_bg_color rgba({{color0 | rgb}}, 0.45);
+@define-color headerbar_fg_color {{foreground}};
+@define-color headerbar_border_color rgba({{color8 | rgb}}, 0.35);
+@define-color headerbar_backdrop_color rgba({{background | rgb}}, 0.65);
+@define-color headerbar_shade_color rgba(0, 0, 0, 0.36);
+
+@define-color card_bg_color rgba({{color0 | rgb}}, 0.50);
+@define-color card_fg_color {{foreground}};
+@define-color card_shade_color rgba(0, 0, 0, 0.36);
+
+@define-color dialog_bg_color rgba({{background | rgb}}, 0.90);
+@define-color dialog_fg_color {{foreground}};
+
+@define-color popover_bg_color rgba({{color0 | rgb}}, 0.90);
+@define-color popover_fg_color {{foreground}};
+
+@define-color sidebar_bg_color rgba({{color0 | rgb}}, 0.40);
+@define-color sidebar_fg_color {{foreground}};
+@define-color sidebar_backdrop_color rgba({{background | rgb}}, 0.50);
+@define-color sidebar_shade_color rgba(0, 0, 0, 0.25);
+
+@define-color secondary_sidebar_bg_color rgba({{color0 | rgb}}, 0.30);
+@define-color secondary_sidebar_fg_color {{foreground}};
+@define-color secondary_sidebar_backdrop_color rgba({{background | rgb}}, 0.40);
+
+/* Legacy GTK3 fallback variables */
+@define-color theme_bg_color rgba({{background | rgb}}, 0.75);
+@define-color theme_fg_color {{foreground}};
+@define-color theme_base_color rgba({{color0 | rgb}}, 0.30);
+@define-color theme_text_color {{foreground}};
+@define-color theme_selected_bg_color {{color4}};
+@define-color theme_selected_fg_color {{background}};
+@define-color borders rgba({{color8 | rgb}}, 0.35);
+@define-color unfocused_borders rgba({{color8 | rgb}}, 0.20);
+
+/* Force Thunar & GTK3 windows translucent without layer-stacking */
+window.background,
+dialog.background,
+.thunar window {
+	background-color: rgba({{background | rgb}}, 0.75);
+	color: {{foreground}};
+}
+
+.thunar .standard-view,
+.thunar .view,
+.thunar iconview,
+.thunar treeview.view,
+.thunar scrolledwindow,
+.thunar .sidebar,
+.thunar .shortcuts-pane,
+.thunar paned {
+	background-color: transparent;
+	color: {{foreground}};
+}
+
+.thunar toolbar,
+.thunar .location-bar,
+.thunar statusbar,
+menubar,
+toolbar {
+	background-color: rgba({{color0 | rgb}}, 0.50);
+	color: {{foreground}};
+}
+
+.thunar .view:selected,
+.thunar treeview.view:selected,
+*:selected {
+	background-color: {{color4}};
+	color: {{background}};
+}

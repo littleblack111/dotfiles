@@ -7,6 +7,7 @@ hl.config({
 		-- xp_mode = true, -- crazy drag bg
 		new_render_scheduling = true,
 		ctm_animation = 1,
+		cm_sdr_eotf = "gamma22"
 	},
 	xwayland = {
 		force_zero_scaling = true
