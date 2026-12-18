@@ -1,1 +1,19 @@
 @import "Zen-Nebula/Nebula/Nebula.css";
+
+/* Live semi-transparent Pywalfox chrome + live AccentColor integration */
+:root[lwtheme]:not([zen-private-window="true"]) {
+  --zen-main-browser-background: color-mix(in srgb, var(--lwt-accent-color) 55%, transparent) !important;
+  --zen-main-browser-background-toolbar: color-mix(in srgb, var(--lwt-accent-color) 45%, transparent) !important;
+}
+
+:root[lwtheme] {
+  --arrowpanel-background: color-mix(in srgb, var(--panel-background-color, var(--lwt-accent-color)) 88%, transparent) !important;
+  --tab-background-color-selected: color-mix(in srgb, var(--lwt-accent-color) 40%, var(--zen-primary-color) 18%) !important;
+  --zen-colors-input-bg: color-mix(in srgb, var(--lwt-accent-color) 50%, transparent) !important;
+  --focus-outline-color: var(--zen-primary-color) !important;
+  --link-color: var(--zen-primary-color) !important;
+}
+
+:root[lwtheme] :is(#nav-bar, #PersonalToolbar, #TabsToolbar) {
+  background-color: transparent !important;
+}

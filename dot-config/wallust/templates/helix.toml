@@ -1,6 +1,6 @@
 inherits = "base16_transparent"
 
-"comment" = {{ "{ fg = \"color8\" }" }}
+"comment" = {{ "{ fg = \"muted\" }" }}
 "constant" = {{ "{ fg = \"color11\", modifiers = [\"bold\"] }" }}
 "constant.character.escape" = {{ "{ fg = \"color13\" }" }}
 "function" = {{ "{ fg = \"color9\", modifiers = [\"bold\"] }" }}
@@ -25,36 +25,36 @@ inherits = "base16_transparent"
 "diff.minus" = {{ "{ fg = \"color9\" }" }}
 
 # "ui.background" = {{ "{ fg = \"color5\", bg = \"color0\" }" }}
-"ui.cursor" =  {{ "{ fg = \"color0\", bg = \"color9\" }" }}
+"ui.cursor" =  {{ "{ fg = \"accent_fg\", bg = \"accent\" }" }}
 "ui.cursor.match" = {{ "{ fg = \"color5\", modifiers = [\"underlined\"] }" }}
-"ui.cursor.primary" = {{ "{ fg = \"color0\", bg = \"color15\" }" }}
+"ui.cursor.primary" = {{ "{ fg = \"background\", bg = \"foreground\" }" }}
 # "ui.help" = {{ "{ fg = \"foreground\", bg = \"color16\" }" }}
 "ui.help" = {{ "{ fg = \"foreground\" }" }}
-"ui.linenr" = {{ "{ fg = \"color8\" }" }}
+"ui.linenr" = {{ "{ fg = \"muted\" }" }}
 # "ui.linenr.selected" = {{ "{ fg = \"color15\", bg = \"color0\" }" }}
 "ui.linenr.selected" = {{ "{ fg = \"color15\" }" }}
-"ui.menu" = {{ "{ fg = \"foreground\" }" }}
+"ui.menu" = {{ "{ fg = \"foreground\", bg = \"surface\" }" }}
 # "ui.menu" = {{ "{ fg = \"foreground\", bg = \"color17\" }" }}
-"ui.menu.selected" = {{ "{ fg = \"foreground\", bg = \"color4\" }" }}
+"ui.menu.selected" = {{ "{ fg = \"accent_fg\", bg = \"accent\" }" }}
 "ui.menu.highlighted" = {{ "{ fg = \"color6\" }" }}
 # "ui.popup" = {{ "{ fg = \"foreground\", bg = \"color0\" }" }}
-"ui.popup" = {{ "{ fg = \"foreground\" }" }}
+"ui.popup" = {{ "{ fg = \"foreground\", bg = \"surface\" }" }}
 # "ui.selection" = {{ "{ bg = \"color17\" }" }}
-"ui.selection.primary" = {{ "{ bg = \"color4\", fg = \"color0\" }" }}
+"ui.selection.primary" = {{ "{ bg = \"accent\", fg = \"accent_fg\" }" }}
 # "ui.statusline" = {{ "{ fg = \"foreground\", bg = \"color16\" }" }}
 "ui.statusline" = {{ "{ fg = \"foreground\" }" }}
 # "ui.statusline.inactive" = {{ "{ fg = \"color8\", bg = \"color16\" }" }}
-"ui.statusline.inactive" = {{ "{ fg = \"color8\" }" }}
+"ui.statusline.inactive" = {{ "{ fg = \"muted\" }" }}
 "ui.text" = {{ "{ fg = \"foreground\" }" }}
 "ui.text.focus" = {{ "{ fg = \"color15\" }" }}
 "ui.window" = {{ "{ fg = \"color5\" }" }}
-"ui.virtual" = {{ "{ fg = \"color8\" }" }}
-"ui.virtual.inlay-hint.parameter" = {{ "{ fg = \"color8\" }" }}
-"ui.virtual.inlay-hint.type" = {{ "{ fg = \"color8\" }" }}
+"ui.virtual" = {{ "{ fg = \"muted\" }" }}
+"ui.virtual.inlay-hint.parameter" = {{ "{ fg = \"muted\" }" }}
+"ui.virtual.inlay-hint.type" = {{ "{ fg = \"muted\" }" }}
 
-"error" = {{ "{ fg = \"color9\" }" }}
-"warning" = {{ "{ fg = \"color11\" }" }}
-"info" = {{ "{ fg = \"color12\" }" }}
+"error" = {{ "{ fg = \"error\" }" }}
+"warning" = {{ "{ fg = \"warning\" }" }}
+"info" = {{ "{ fg = \"accent\" }" }}
 "hint" = {{ "{ fg = \"color15\" }" }}
 "diagnostic" = {{ "{ modifiers = [\"underlined\"] }" }}
 
@@ -68,7 +68,14 @@ inherits = "base16_transparent"
 "markup.raw" = {{ "{ fg = \"color10\" }" }}
 
 [palette]
-foreground = "{{color7}}"
+background = "{{background}}"
+surface = "{{background | lighten(0.06)}}"
+foreground = "{{foreground}}"
+accent = "{{color4}}"
+accent_fg = "{{background}}"
+muted = "{{color7}}"
+error = "{{color1}}"
+warning = "{{color3}}"
 color0 = "{{color0}}"
 color1 = "{{color1}}"
 color2 = "{{color2}}"

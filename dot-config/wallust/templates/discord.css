@@ -11,62 +11,39 @@
 	/* rgba(var(--wal-color-5-purple), 0.75); for opaticy */
 
 	/* Background is defined later, with various luminosities. */
-	--wal-foreground: { foreground.rgb };
-	--wal-cursor: { cursor.rgb };
+	--wal-foreground: {{foreground | rgb}};
+	--wal-cursor: {{cursor | rgb}};
 
-	--wal-color-0-black: { color0.rgb };
-	--wal-color-1-red: { color1.rgb };
-	--wal-color-2-green: { color2.rgb };
-	--wal-color-3-yellow: { color3.rgb };
-	--wal-color-4-blue: { color4.rgb };
-	--wal-color-5-purple: { color5.rgb };
-	--wal-color-6-cyan: { color6.rgb };
-	--wal-color-7-white: { color7.rgb };
+	--wal-color-0-black: {{color0 | rgb}};
+	--wal-color-1-red: {{color1 | rgb}};
+	--wal-color-2-green: {{color2 | rgb}};
+	--wal-color-3-yellow: {{color3 | rgb}};
+	--wal-color-4-blue: {{color4 | rgb}};
+	--wal-color-5-purple: {{color5 | rgb}};
+	--wal-color-6-cyan: {{color6 | rgb}};
+	--wal-color-7-white: {{color7 | rgb}};
 
-	--wal-color-8-bright-black: { color8.rgb };
-	--wal-color-9-bright-red: { color9.rgb };
-	--wal-color-10-bright-green: { color10.rgb };
-	--wal-color-11-bright-yellow: { color11.rgb };
-	--wal-color-12-bright-blue: { color12.rgb };
-	--wal-color-13-bright-purple: { color13.rgb };
-	--wal-color-14-bright-cyan: { color14.rgb };
-	--wal-color-15-bright-white: { color15.rgb };
+	--wal-color-8-bright-black: {{color8 | rgb}};
+	--wal-color-9-bright-red: {{color9 | rgb}};
+	--wal-color-10-bright-green: {{color10 | rgb}};
+	--wal-color-11-bright-yellow: {{color11 | rgb}};
+	--wal-color-12-bright-blue: {{color12 | rgb}};
+	--wal-color-13-bright-purple: {{color13 | rgb}};
+	--wal-color-14-bright-cyan: {{color14 | rgb}};
+	--wal-color-15-bright-white: {{color15 | rgb}};
 
-
-	/*
-	https://css-tricks.com/css-variables-calc-rgb-enforcing-high-contrast-colors/
-	feat.
-	https://github.com/Frewacom/walfox/blob/master/src/utils/colors.ts#L21C50-L21C50
-	(which itself refers to)
-	https://www.sitepoint.com/javascript-generate-lighter-darker-color/
-	 */
-
-	/* pywalfox values, so that it's nice and matching */
-	--background-light-luminance: 1.25;
-	--background-extra-light-luminance: 1.85;
-
-	--wal-bg-red: calc({ background.red });
-	--wal-bg-green: calc({ background.green });
-	--wal-bg-blue: calc({ background.blue });
-
-
-	--wal-red-light: min(max(0, calc(var(--wal-bg-red) + (var(--wal-bg-red) * var(--background-light-luminance)))), 255);
-	--wal-green-light: min(max(0, calc(var(--wal-bg-green) + (var(--wal-bg-green) * var(--background-light-luminance)))), 255);
-	--wal-blue-light: min(max(0, calc((var(--wal-bg-blue) + var(--wal-bg-blue) * var(--background-light-luminance)))), 255);
-
-	--wal-red-extra-light: min(max(0, calc(var(--wal-bg-red) + (var(--wal-bg-red) * var(--background-extra-light-luminance)))), 255);
-	--wal-green-extra-light: min(max(0, calc(var(--wal-bg-green) + (var(--wal-bg-green) * var(--background-extra-light-luminance)))), 255);
-	--wal-blue-extra-light: min(max(0, calc((var(--wal-bg-blue) + var(--wal-bg-blue) * var(--background-extra-light-luminance)))), 255);
-
-	--wal-background: var(--wal-bg-red), var(--wal-bg-green), var(--wal-bg-blue);
-	--wal-background-light: var(--wal-red-light), var(--wal-green-light), var(--wal-blue-light);
-	--wal-background-extra-light: var(--wal-red-extra-light), var(--wal-green-extra-light), var(--wal-blue-extra-light);
+	/* Harmonized surfaces & accent */
+	--wal-background: {{background | rgb}};
+	--wal-background-light: {{background | lighten(0.06) | rgb}};
+	--wal-background-extra-light: {{background | lighten(0.10) | rgb}};
+	--wal-accent: {{color4 | rgb}};
+	--wal-accent-fg: {{background | rgb}};
 }
 
 /* Text selection color, I just think it's cool. */
 ::selection {
-	color: rgb(var(--wal-foreground));
-	background: rgb(var(--wal-background-extra-light));
+	color: rgb(var(--wal-accent-fg));
+	background: rgb(var(--wal-accent));
 }
 
 
@@ -111,7 +88,7 @@
 
 	/* The "Discord blue" color - main setting buttons, "x unread messages" tooltip, etc. */
 	/* pywalfox uses color 10 and 13 (as primary and secondary) on default settings, if you want parity. */
-	--brand-experiment: rgb(var(--wal-color-10-bright-green));
+	--brand-experiment: rgb(var(--wal-accent));
 	--button-secondary-background: rgb(var(--wal-background));
 
 	/* This guy just kinda overrides a bunch of stuff consistently, for free. */
@@ -139,7 +116,7 @@
 
 	/* The scrollbar track may also looks good if you set it to e.g. pruple or blue. */
 	/* --scrollbar-auto-track: rgba(var(--wal-color-5-purple), 0.75); */
-	--scrollbar-auto-track: rgba(var(--wal-red-light), var(--wal-green-light), var(--wal-blue-light), 0.75);
+	--scrollbar-auto-track: rgba(var(--wal-background-light), 0.75);
 
 	/* Used in settings, left side */
 	--scrollbar-thin-thumb: rgb(var(--wal-foreground));
@@ -151,7 +128,7 @@
 	/* Original noted here, cause it was a paint to get. */
 	/* --search-popout-option-fade: linear-gradient(90deg,hsl(var(--primary-800-hsl)/0),hsl(var(--primary-800-hsl)/1) 80%); */
 
-	--search-popout-option-fade-hover: linear-gradient(90deg, rgba(var(--wal-red-extra-light), var(--wal-green-extra-light), var(--wal-blue-extra-light), 0), var(--wal-background-extra-light) 50%);
+	--search-popout-option-fade-hover: linear-gradient(90deg, rgba(var(--wal-background-extra-light), 0), rgb(var(--wal-background-extra-light)) 50%);
 	/* original */
 	/* --search-popout-option-fade-hover: linear-gradient(90deg,hsl(var(--primary-600-hsl)/0),var(--primary-600) 50%); */
 

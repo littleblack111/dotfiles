@@ -1,9 +1,9 @@
 * {
-    background:     	{{background}}25;
-    background-alt: 	{{color3}}25;
+    background:     	{{background}}88;
+    background-alt: 	{{background | lighten(0.06)}}A6;
     foreground:     	{{foreground}};
-    selected:       	{{color5}}40;
-    active:         	{{color9}}10;
-    urgent:         	{{color12}}75;
+    selected:       	{{background | lighten(0.14)}}D9;
+    active:         	{{color4}}E6;
+    urgent:         	{{color1}}E6;
     Prompt:		{{background}};
 }

@@ -14,11 +14,11 @@
     --text-on-accent: {{background}} !important;
 
     /* Accents & Interactive (Using $cursor as primary override) */
-    --color-accent: {{cursor}} !important;
+    --color-accent: {{color4}} !important;
     --color-accent-1: {{color9}} !important;
     --color-accent-2: {{color1}} !important;
-    --interactive-accent: {{cursor}} !important;
-    --interactive-accent-hover: {{color11}} !important;
+    --interactive-accent: {{color4}} !important;
+    --interactive-accent-hover: {{color4 | lighten(0.12)}} !important;
 
     /* Selections & Highlights */
     --text-selection: {{color8}}80 !important;

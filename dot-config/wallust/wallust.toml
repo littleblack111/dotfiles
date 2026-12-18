@@ -101,3 +101,6 @@ gtk4.target = "~/.cache/wallust-themes/gtk4.css"
 
 qt_qss.template = "qtct.qss"
 qt_qss.target = "~/.cache/wallust-themes/qtct.qss"
+
+t3.template = "t3.json"
+t3.target = "~/.cache/wallust-themes/t3-raw.json"
