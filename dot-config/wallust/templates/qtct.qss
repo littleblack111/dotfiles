@@ -1,0 +1,43 @@
+QMainWindow,
+QDialog,
+QDockWidget {
+    background-color: {{background}};
+    color: {{foreground}};
+}
+
+QAbstractItemView,
+QLineEdit,
+QTextEdit,
+QPlainTextEdit,
+QSpinBox,
+QDoubleSpinBox {
+    background-color: {{background | lighten(0.05)}};
+    color: {{foreground}};
+    alternate-background-color: {{background}};
+    selection-background-color: {{color4}};
+    selection-color: {{background}};
+}
+
+QLabel,
+QCheckBox,
+QRadioButton,
+QGroupBox {
+    color: {{foreground}};
+}
+
+QStatusBar,
+QStatusBar QLabel {
+    background-color: {{background}};
+    color: {{foreground}};
+}
+
+QHeaderView::section {
+    background-color: {{color0}};
+    color: {{foreground}};
+}
+
+QToolTip {
+    background-color: {{background}};
+    color: {{foreground}};
+    border: 1px solid {{color8}};
+}

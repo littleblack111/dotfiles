@@ -152,7 +152,7 @@ TerminalService=alacritty.desktop
 [KDE]
 LookAndFeelPackage=org.kde.breezedark.desktop
 contrast=4
-widgetStyle=kvantum
+widgetStyle=qt6ct-style
 
 [KFileDialog Settings]
 Allow Expansion=false

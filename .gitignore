@@ -36,3 +36,6 @@ dot-config/zed/themes/wal.json
 /pkgbuilds/helix-git/helix/
 /pkgbuilds/helix-git/pkg/
 /dot-local/share/fcitx5/rime/build
+/dot-local/share/themes/wallust-*/gtk-*/gtk.css
+/dot-config/qt5ct/qss/wallust-*.qss
+/dot-config/qt6ct/qss/wallust-*.qss

@@ -95,6 +95,9 @@ obsidian.template = "obsidian.css"
 obsidian.target = "~/Documents/Obsidian Vault/.obsidian/snippets/wallust.css"
 
 gtk3.template = "gtk3.css"
-gtk3.target = "~/.config/gtk-3.0/gtk.css"
+gtk3.target = "~/.cache/wallust-themes/gtk3.css"
 gtk4.template = "gtk4.css"
-gtk4.target = "~/.config/gtk-4.0/gtk.css"
+gtk4.target = "~/.cache/wallust-themes/gtk4.css"
+
+qt_qss.template = "qtct.qss"
+qt_qss.target = "~/.cache/wallust-themes/qtct.qss"

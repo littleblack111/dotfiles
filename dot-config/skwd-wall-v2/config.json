@@ -1,0 +1,313 @@
+{
+  "components": {
+    "wallpaperSelector": {
+      "activeLayout": "Ma disposition",
+      "savedLayouts": [
+        {
+          "name": "Ma disposition",
+          "values": {
+            "components.wallpaperSelector.displayMode": "sandy",
+            "components.wallpaperSelector.sandyResScale": 100,
+            "components.wallpaperSelector.sandyStrands": 10.0,
+            "components.wallpaperSelector.sandySwapStyle": "weave",
+            "general.closeOnSelection": true
+          }
+        }
+      ]
+    }
+  },
+  "drawing": {
+    "autoPrepare": false,
+    "device": "auto",
+    "onBattery": false,
+    "pack": "/usr/share/skwd-deck/models/drawing/pack.json",
+    "scope": "view"
+  },
+  "features": {
+    "matugen": false
+  },
+  "general": {
+    "language": "en-US",
+    "maxFps": 160,
+    "randomIncludeFavourites": false,
+    "randomInterval": 300,
+    "randomRotate": true
+  },
+  "integrations": [],
+  "keys": {
+    "favourite": "none",
+    "navDown": "down, j",
+    "navLeft": "left, h",
+    "navRight": "right, l",
+    "navUp": "up, k",
+    "reveal": "",
+    "tagCloud": "f, /"
+  },
+  "library": {
+    "folders": [
+      "/home/system/Pictures/wallpapers",
+      "/home/system/Videos/wallpapers"
+    ]
+  },
+  "paper": {
+    "performanceMode": false
+  },
+  "performance": {
+    "batterySaver": false,
+    "imageOptimizePreset": "quality",
+    "imageOptimizeResolution": "4k"
+  },
+  "pickerLayouts": {
+    "outputs": {
+      "HKC OVERSEAS LIMITED VG273U PRO 0000000000001": {
+        "positions": {},
+        "values": {
+          "components.wallpaperSelector.avoidAreas": null,
+          "components.wallpaperSelector.collectionCorners": null,
+          "components.wallpaperSelector.collectionCount": null,
+          "components.wallpaperSelector.collectionSize": null,
+          "components.wallpaperSelector.collectionSpacing": null,
+          "components.wallpaperSelector.collectionTilt": null,
+          "components.wallpaperSelector.cornerRadius": null,
+          "components.wallpaperSelector.cornerStyle": "round",
+          "components.wallpaperSelector.depthCorners": null,
+          "components.wallpaperSelector.depthCount": null,
+          "components.wallpaperSelector.depthFalloffFactor": null,
+          "components.wallpaperSelector.depthHeight": null,
+          "components.wallpaperSelector.depthSelectionFrame": null,
+          "components.wallpaperSelector.depthShadows": null,
+          "components.wallpaperSelector.depthSkew": null,
+          "components.wallpaperSelector.depthSpacingPx": null,
+          "components.wallpaperSelector.depthWidthPx": null,
+          "components.wallpaperSelector.displayMode": "slices",
+          "components.wallpaperSelector.enabled": null,
+          "components.wallpaperSelector.expandedWidth": 924.0,
+          "components.wallpaperSelector.frameEnabled": null,
+          "components.wallpaperSelector.frameHeight": null,
+          "components.wallpaperSelector.frameWidth": null,
+          "components.wallpaperSelector.frameX": null,
+          "components.wallpaperSelector.frameY": null,
+          "components.wallpaperSelector.gridBorderWidth": null,
+          "components.wallpaperSelector.gridColumns": null,
+          "components.wallpaperSelector.gridCornerRadius": null,
+          "components.wallpaperSelector.gridCylinderBend": null,
+          "components.wallpaperSelector.gridCylinderRadius": null,
+          "components.wallpaperSelector.gridFilterBarOffsetX": null,
+          "components.wallpaperSelector.gridFilterBarOffsetY": null,
+          "components.wallpaperSelector.gridFlowFrequency": null,
+          "components.wallpaperSelector.gridFlowWave": null,
+          "components.wallpaperSelector.gridGapX": null,
+          "components.wallpaperSelector.gridGapY": null,
+          "components.wallpaperSelector.gridLayout": null,
+          "components.wallpaperSelector.gridRoundCorners": null,
+          "components.wallpaperSelector.gridRows": null,
+          "components.wallpaperSelector.gridScaleVariance": null,
+          "components.wallpaperSelector.gridScatter": null,
+          "components.wallpaperSelector.gridSearchPanelOffsetX": null,
+          "components.wallpaperSelector.gridSearchPanelOffsetY": null,
+          "components.wallpaperSelector.gridSelectedScale": null,
+          "components.wallpaperSelector.gridStageDepthAngle": null,
+          "components.wallpaperSelector.gridStagePerspective": null,
+          "components.wallpaperSelector.gridStageRotation": null,
+          "components.wallpaperSelector.gridStageScale": null,
+          "components.wallpaperSelector.gridStageShearX": null,
+          "components.wallpaperSelector.gridStageShearY": null,
+          "components.wallpaperSelector.gridStageX": null,
+          "components.wallpaperSelector.gridStageY": null,
+          "components.wallpaperSelector.gridStagger": null,
+          "components.wallpaperSelector.gridThumbHeight": null,
+          "components.wallpaperSelector.gridThumbWidth": null,
+          "components.wallpaperSelector.handArch": null,
+          "components.wallpaperSelector.handBackdrop": null,
+          "components.wallpaperSelector.handBackdropBlur": null,
+          "components.wallpaperSelector.handCardHeight": null,
+          "components.wallpaperSelector.handCardWidth": null,
+          "components.wallpaperSelector.handCornerRadius": null,
+          "components.wallpaperSelector.handCount": null,
+          "components.wallpaperSelector.handCut": null,
+          "components.wallpaperSelector.handCutVariance": null,
+          "components.wallpaperSelector.handFanAngle": null,
+          "components.wallpaperSelector.handFanRoll": null,
+          "components.wallpaperSelector.handGhosts": null,
+          "components.wallpaperSelector.handPerspective": null,
+          "components.wallpaperSelector.handRibbons": null,
+          "components.wallpaperSelector.handSkew": null,
+          "components.wallpaperSelector.handSpread": null,
+          "components.wallpaperSelector.handStageX": null,
+          "components.wallpaperSelector.handStageY": null,
+          "components.wallpaperSelector.handTilt": null,
+          "components.wallpaperSelector.hexArc": null,
+          "components.wallpaperSelector.hexArcIntensity": null,
+          "components.wallpaperSelector.hexArcIntensityX10": null,
+          "components.wallpaperSelector.hexAspect": null,
+          "components.wallpaperSelector.hexCols": null,
+          "components.wallpaperSelector.hexCurve": null,
+          "components.wallpaperSelector.hexCurveFrequency": null,
+          "components.wallpaperSelector.hexFilterBarOffsetX": null,
+          "components.wallpaperSelector.hexFilterBarOffsetY": null,
+          "components.wallpaperSelector.hexGapX": null,
+          "components.wallpaperSelector.hexGapY": null,
+          "components.wallpaperSelector.hexLens": null,
+          "components.wallpaperSelector.hexLensRadius": null,
+          "components.wallpaperSelector.hexOrbit": null,
+          "components.wallpaperSelector.hexOrbitRadius": null,
+          "components.wallpaperSelector.hexRadius": null,
+          "components.wallpaperSelector.hexRows": null,
+          "components.wallpaperSelector.hexScatter": null,
+          "components.wallpaperSelector.hexSearchPanelOffsetX": null,
+          "components.wallpaperSelector.hexSearchPanelOffsetY": null,
+          "components.wallpaperSelector.hexShape": null,
+          "components.wallpaperSelector.hexStageDepthAngle": null,
+          "components.wallpaperSelector.hexStagePerspective": null,
+          "components.wallpaperSelector.hexStageRotation": null,
+          "components.wallpaperSelector.hexStageScale": null,
+          "components.wallpaperSelector.hexStageShearX": null,
+          "components.wallpaperSelector.hexStageShearY": null,
+          "components.wallpaperSelector.hexStageX": null,
+          "components.wallpaperSelector.hexStageY": null,
+          "components.wallpaperSelector.hexStagger": null,
+          "components.wallpaperSelector.hexTwist": null,
+          "components.wallpaperSelector.roundCorners": null,
+          "components.wallpaperSelector.sandyArc": null,
+          "components.wallpaperSelector.sandyBlend": null,
+          "components.wallpaperSelector.sandyCenter": null,
+          "components.wallpaperSelector.sandyFan": null,
+          "components.wallpaperSelector.sandyFilterBarOffsetX": null,
+          "components.wallpaperSelector.sandyFilterBarOffsetY": null,
+          "components.wallpaperSelector.sandyFront": null,
+          "components.wallpaperSelector.sandyGrain": null,
+          "components.wallpaperSelector.sandyOrbit": null,
+          "components.wallpaperSelector.sandyRingBlend": null,
+          "components.wallpaperSelector.sandyRingSize": null,
+          "components.wallpaperSelector.sandyRingSoft": null,
+          "components.wallpaperSelector.sandyRingWave": null,
+          "components.wallpaperSelector.sandySearchPanelOffsetX": null,
+          "components.wallpaperSelector.sandySearchPanelOffsetY": null,
+          "components.wallpaperSelector.sandySkew": null,
+          "components.wallpaperSelector.sandySliceHeight": null,
+          "components.wallpaperSelector.sandySliceWidth": null,
+          "components.wallpaperSelector.sandySpacing": null,
+          "components.wallpaperSelector.sandyStageX": null,
+          "components.wallpaperSelector.sandyStageY": null,
+          "components.wallpaperSelector.sandyStrands": null,
+          "components.wallpaperSelector.sandyTurbulence": null,
+          "components.wallpaperSelector.sandyTwist": null,
+          "components.wallpaperSelector.sandyVortex": null,
+          "components.wallpaperSelector.sandyWaist": null,
+          "components.wallpaperSelector.showTypeBadges": null,
+          "components.wallpaperSelector.skewOffset": 35.0,
+          "components.wallpaperSelector.sliceEdgeTilt": null,
+          "components.wallpaperSelector.sliceFilterBarOffsetX": null,
+          "components.wallpaperSelector.sliceFilterBarOffsetY": null,
+          "components.wallpaperSelector.sliceHeight": null,
+          "components.wallpaperSelector.sliceSearchPanelOffsetX": null,
+          "components.wallpaperSelector.sliceSearchPanelOffsetY": null,
+          "components.wallpaperSelector.sliceShadows": null,
+          "components.wallpaperSelector.sliceSpacing": null,
+          "components.wallpaperSelector.sliceStageX": null,
+          "components.wallpaperSelector.sliceStageY": null,
+          "components.wallpaperSelector.sliceWidth": null,
+          "components.wallpaperSelector.tagCloudHeight": null,
+          "components.wallpaperSelector.tagCloudOffsetX": null,
+          "components.wallpaperSelector.tagCloudOffsetY": null,
+          "components.wallpaperSelector.tagCloudPositionEnabled": null,
+          "components.wallpaperSelector.tagCloudPositionX": null,
+          "components.wallpaperSelector.tagCloudPositionY": null,
+          "components.wallpaperSelector.tagCloudRows": null,
+          "components.wallpaperSelector.tagCloudWidth": null,
+          "components.wallpaperSelector.visibleCount": 12.0,
+          "filterBar.buttonOrder": null,
+          "filterBar.hiddenButtons": "",
+          "filterBar.offsetX": null,
+          "filterBar.offsetY": null,
+          "filterBar.orientation": null,
+          "filterBar.positionEnabled": null,
+          "filterBar.positionX": null,
+          "filterBar.positionY": null,
+          "filterBar.show.colors": null,
+          "filterBar.show.colourStudio": true,
+          "filterBar.show.download": null,
+          "filterBar.show.favourites": null,
+          "filterBar.show.folder": null,
+          "filterBar.show.orient": null,
+          "filterBar.show.playlists": null,
+          "filterBar.show.random": null,
+          "filterBar.show.resolution": null,
+          "filterBar.show.sort.color": null,
+          "filterBar.show.sort.date": null,
+          "filterBar.show.sort.minimalist": null,
+          "filterBar.show.sort.pop": null,
+          "filterBar.show.sort.recent": null,
+          "filterBar.show.sort.res": null,
+          "filterBar.show.sort.richness": null,
+          "filterBar.show.tagcloud": null,
+          "filterBar.show.tagging": null,
+          "filterBar.show.theme": null,
+          "filterBar.show.type.all": null,
+          "filterBar.show.type.static": null,
+          "filterBar.show.type.video": null,
+          "filterBar.show.type.we": null,
+          "filterBar.show.widgets": true,
+          "filterBar.sticky": null,
+          "filterBar.visualStyle": null,
+          "general.filterBarVisibility": null
+        },
+        "viewport": {
+          "height": 1440.0,
+          "width": 2560.0
+        }
+      }
+    },
+    "version": 1
+  },
+  "postProcessOnRestore": false,
+  "postProcessing": [
+    {
+      "command": "/home/system/.config/skwd-wall-v2/hooks/wallust-apply.sh %type% %path% %thumb%",
+      "type": "all"
+    }
+  ],
+  "semantic": {
+    "indexProfile": "full"
+  },
+  "steam": {
+    "backend": "steam",
+    "defaults": {
+      "resolution": "3840 x 2160",
+      "sort": "3"
+    }
+  },
+  "tagging": {
+    "defaultSearchMode": "describe"
+  },
+  "theme": {
+    "appProfiles": {
+      "fish": ""
+    },
+    "authority": "skwd",
+    "engine": "skwd-iris",
+    "mode": "dark",
+    "policy": "wallpaper",
+    "targets": [],
+    "wallustColorspace": "lchmixed",
+    "wallustPalette": "dark"
+  },
+  "transition": {
+    "previewFps": 160,
+    "shader": "random"
+  },
+  "wallhaven": {
+    "defaults": {
+      "anime": false,
+      "atleast": "3840x2160",
+      "nsfw": true,
+      "people": false,
+      "ratios": "16x9",
+      "sketchy": true
+    }
+  },
+  "wallpaperMute": true,
+  "widgets": {
+    "items": []
+  }
+}

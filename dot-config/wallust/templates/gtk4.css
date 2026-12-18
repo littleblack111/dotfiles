@@ -1,3 +1,5 @@
+@import url("file:///usr/share/themes/adw-gtk3-dark/gtk-4.0/gtk.css");
+
 @define-color accent_color {{color4}};
 @define-color accent_bg_color {{color4}};
 @define-color accent_fg_color {{background}};

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=wallust-a
+Comment=Dynamic Wallust GTK theme (slot a)
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=wallust-a
+MetacityTheme=adw-gtk3-dark
+IconTheme=BeautyLine
+CursorTheme=Bibata-Modern-Classic

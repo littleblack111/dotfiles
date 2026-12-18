@@ -1,20 +1,4 @@
-window decoration {
-	margin: 0;
-	border: 0;
-}
-
-@binding-set NoEmoji {
-	unbind "<Control>semicolon";
-	unbind "<Control>period";
-}
-
-entry {
-	-gtk-key-bindings: NoEmoji;
-}
-
-textview {
-	-gtk-key-bindings: NoEmoji;
-}
+@import url("file:///usr/share/themes/adw-gtk3-dark/gtk-3.0/gtk.css");
 
 @define-color accent_color {{color4}};
 @define-color accent_bg_color {{color4}};
@@ -80,7 +64,7 @@ textview {
 /* Force Thunar & GTK3 windows translucent without layer-stacking */
 window.background,
 dialog.background,
-.thunar window {
+window.thunar {
 	background-color: rgba({{background | rgb}}, 0.75);
 	color: {{foreground}};
 }
