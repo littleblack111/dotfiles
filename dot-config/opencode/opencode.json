@@ -11,7 +11,10 @@
 			},
 			"models": {
 				"claude opus 5.5": {
-					"name": "claude-opus-5-5-high"
+					"name": "Claude Opus 5.5"
+				},
+				"gemini-4-neon": {
+					"name": "Gemini 4 Neon"
 				}
 			}
 		},
@@ -56,6 +59,12 @@
 	},
 	"plugins": [
 		"opencode-mobile-notifications",
-		"@anthonyhaussman/opencode-agy-auth"
+		// "@anthonyhaussman/opencode-agy-auth",
+		{
+			"package": "./plugins/freerouter-failover"
+		},
+		{
+			"package": "./plugins/warp-egress"
+		}
 	],
 }

@@ -18,6 +18,11 @@ QDoubleSpinBox {
     selection-color: {{background}};
 }
 
+QAbstractItemView::item:selected {
+    background-color: {{color4}};
+    color: {{background}};
+}
+
 QLabel,
 QCheckBox,
 QRadioButton,

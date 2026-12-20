@@ -5,6 +5,7 @@
 - Do *NOT* remove existing comments.
 - Do *NOT* hallucinate.
 - Do *NOT* add additionally unnecessary stuff.
+- Do *NOT* disturb current user session(if there is one especially, if it's a graphical session) from your testing and whatever you're doing unless it's absolutely necessary and there's no other way that doesn't sacrifice the performance or intended result you need.
 
 ### Do
 - Do stick to the existing code style, conventions, patterns, and structure.
@@ -21,7 +22,18 @@
 - Do use language's package manager to install latest version of package instead of adding manually to `package.json` or `Cargo.toml` etc.
 - Do use `bun` or whatever lock is in use for javascript based project
 - When appropriate, you can use `agy`(acp(via `agy acp` to start(blocking)), tui / other arguments or simply `agy -p <task/prompt>`) to spawn more agents
-- Do when using git, unsigned commits as my git config have auto sign
+- Do when using git, use unsigned commits as my git global config have auto sign
+- If in a graphical desktop session, do use pkexec when need to escalate/use root privilege instead of sudo or other ways of gui user interactive authentication
+
+### Publishing repo to self hosted gitolite
+- Always try publish the repo here as well whenever possible
+	- If its a project that's on GitHub or other platforms but not here
+		- Match the privacy setting(Private/Public)
+	- When creating a new repo
+- Always notify user first before pushing as it requires YubiKey pressed
+	- Notifications might be turned off, use hyprctl notify or temp popup
+- Modify ~/code/gitolite-admin/conf/gitolite.conf to create the repo
+- Add remote via git remote add gitolite git@git.littleblack111.com:<project_name>
 
 ## Formatting
 - Use tab for indentation.

@@ -22,7 +22,7 @@ hl.on("hyprland.start", function()
 	-- Hypr-Eco
 	-- hl.exec_cmd('hyprpaper')
 	-- hl.exec_cmd($'SCRIPTSDIR/hyprpaper.sh')
-	hl.exec_cmd(vars.bgChangerBin)
+	-- hl.exec_cmd(vars.bgChangerBin)
 	-- hl.exec_cmd($'SCRIPTSDIR/mpvpaper.sh')
 	hl.exec_cmd('hypridle')
 
@@ -52,7 +52,7 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd('wl-clip-persist --clipboard both')
 
 	-- Notification agent
-	hl.exec_cmd('while true; do swaync; done')
+	-- hl.exec_cmd('while true; do swaync; done')
 
 	-- window swicher daemon
 	hl.exec_cmd('hyprswitch init --size-factor 5')
@@ -81,7 +81,7 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd('bitwarden-desktop')
 	-- hl.exec_cmd('kdeconnectd')
 	-- hl.exec_cmd('killall input-leap input-leaps; input-leap -- works with https://github.com/3l0w/Hyprland/tree/feat/input-capture-impl')
-	hl.exec_cmd('deskflow-core server -s ~/.config/Deskflow/deskflow-server.conf')
+	hl.exec_cmd('deskflow-core server --settings ~/.config/Deskflow/Deskflow.conf')
 	hl.exec_cmd('nextcloud --background')
 	-- hl.exec_cmd(['noinitialfocus; workspace, special] localsend --hidden')
 	-- hl.exec_cmd(['workspace 6 silent; noinitialfocus] discord --start-minimized')
@@ -102,8 +102,8 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd(vars.SCRIPTSDIR .. '/hypridle.sh --stopidle')
 
 	-- spam of notification at start(e.g. chromium)
-	hl.exec_cmd(
-		'if [[ $(swaync-client --get-dnd) == "false" ]]; then swaync-client --dnd-on && sleep 3 && swaync-client --dnd-off; fi')
+	-- hl.exec_cmd(
+	-- 	'if [[ $(swaync-client --get-dnd) == "false" ]]; then swaync-client --dnd-on && sleep 3 && swaync-client --dnd-off; fi')
 	-- thunar launch faster
 	hl.exec_cmd('while true; do thunar --daemon; done')
 

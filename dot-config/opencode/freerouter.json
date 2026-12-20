@@ -1,0 +1,185 @@
+{
+  "defaults": {
+    "reasoning": {
+      "effort": [
+        "low",
+        "medium",
+        "high"
+      ]
+    }
+  },
+  "providers": [
+    {
+      "name": "BlockRun \u00b7 Step 5 Preview",
+      "baseURL": "https://blockrun.ai/v1",
+      "model": "stepfun/step-5-preview",
+      "intelligenceIndex": 36,
+      "limit": {
+        "context": 1048576,
+        "output": 32768
+      }
+    },
+    {
+      "name": "BlockRun \u00b7 Inkling 2 Small",
+      "baseURL": "https://blockrun.ai/v1",
+      "model": "thinkingmachines/inkling-2-small",
+      "intelligenceIndex": 28,
+      "limit": {
+        "context": 1048576,
+        "output": 32768
+      }
+    },
+    {
+      "name": "Kilo Gateway \u00b7 Solar Mini 4.5",
+      "baseURL": "https://api.kilo.ai/api/gateway",
+      "model": "upstage/solar-mini-4-5-free",
+      "intelligenceIndex": 23,
+      "limit": {
+        "context": 524288,
+        "output": 16384
+      }
+    },
+    {
+      "name": "BlockRun \u00b7 Nemotron 3.5 Lightning",
+      "baseURL": "https://blockrun.ai/v1",
+      "model": "nvidia/nemotron-3.5-lightning",
+      "limit": {
+        "context": 1000000,
+        "output": 16384
+      }
+    },
+    {
+      "name": "Kilo Gateway \u00b7 Auto Free",
+      "baseURL": "https://api.kilo.ai/api/gateway",
+      "model": "kilo-auto/free",
+      "apiKey": "{env:KILO_API_KEY}",
+      "limit": {
+        "context": 256000,
+        "output": 16384
+      }
+    },
+    {
+      "name": "GrexLabs \u00b7 DeepSeek V4",
+      "baseURL": "https://www.grexlabs.in/api/v1",
+      "model": "deepseek/deepseek-v4:free",
+      "apiKey": "{env:GREXLABS_API_KEY}",
+      "limit": {
+        "context": 200000,
+        "output": 16384
+      }
+    },
+    {
+      "name": "GrexLabs \u00b7 Kimi K4",
+      "baseURL": "https://www.grexlabs.in/api/v1",
+      "model": "moonshotai/kimi-k4:free",
+      "apiKey": "{env:GREXLABS_API_KEY}",
+      "limit": {
+        "context": 262144,
+        "output": 16384
+      }
+    },
+    {
+      "name": "GrexLabs \u00b7 GLM-5.3",
+      "baseURL": "https://www.grexlabs.in/api/v1",
+      "model": "zhipu/glm-5.3:free",
+      "apiKey": "{env:GREXLABS_API_KEY}",
+      "limit": {
+        "context": 200000,
+        "output": 16384
+      }
+    },
+    {
+      "name": "BlockRun \u00b7 Nemotron 3 Ultra 550B",
+      "baseURL": "https://blockrun.ai/v1",
+      "model": "nvidia/nemotron-3-ultra-550b",
+      "limit": {
+        "context": 1000000,
+        "output": 16384
+      }
+    },
+    {
+      "name": "Kilo Gateway \u00b7 Nemotron 3 Ultra 550B",
+      "baseURL": "https://api.kilo.ai/api/gateway",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "limit": {
+        "context": 1000000,
+        "output": 16384
+      }
+    },
+    {
+      "name": "Kilo Gateway \u00b7 Nemotron 3.5 Lightning",
+      "baseURL": "https://api.kilo.ai/api/gateway",
+      "model": "nvidia/nemotron-3.5-lightning:free",
+      "limit": {
+        "context": 1000000,
+        "output": 16384
+      }
+    },
+    {
+      "name": "GrexLabs \u00b7 Nemotron 3 Ultra 550B",
+      "baseURL": "https://www.grexlabs.in/api/v1",
+      "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+      "apiKey": "{env:GREXLABS_API_KEY}",
+      "limit": {
+        "context": 262144,
+        "output": 16384
+      }
+    },
+    {
+      "name": "BlockRun \u00b7 MiniMax M3.1 Flash",
+      "baseURL": "https://blockrun.ai/v1",
+      "model": "nvidia/minimax-m3.1-flash",
+      "limit": {
+        "context": 1048576,
+        "output": 16384
+      }
+    },
+    {
+      "name": "OVH AI Endpoints \u00b7 Qwen3.8 27B",
+      "baseURL": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1",
+      "model": "Qwen3.8-27B",
+      "limit": {
+        "context": 262144,
+        "output": 32768
+      }
+    },
+    {
+      "name": "OVH AI Endpoints \u00b7 GPT-OSS 120B",
+      "baseURL": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1",
+      "model": "gpt-oss-120b",
+      "limit": {
+        "context": 131072,
+        "output": 32768
+      }
+    },
+    {
+      "name": "OVH AI Endpoints \u00b7 Gemma 4 26B A4B",
+      "baseURL": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1",
+      "model": "gemma-4-26b-a4b",
+      "limit": {
+        "context": 262144,
+        "output": 32768
+      }
+    },
+    {
+      "name": "AI Horde \u00b7 Llama 3.2 1B",
+      "baseURL": "https://oai.aihorde.net/v1",
+      "model": "koboldcpp/Llama-3.2-1B-Instruct",
+      "intelligenceIndex": 22,
+      "limit": {
+        "context": 32768,
+        "output": 4096
+      }
+    },
+    {
+      "name": "AI Horde \u00b7 L3 8B Steno",
+      "baseURL": "https://oai.aihorde.net/v1",
+      "model": "L3-8B-Stheno-v3.2",
+      "intelligenceIndex": 21,
+      "limit": {
+        "context": 8192,
+        "output": 4096
+      }
+    }
+  ]
+}

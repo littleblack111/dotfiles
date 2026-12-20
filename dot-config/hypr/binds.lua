@@ -15,14 +15,15 @@ local mod = "SUPER" -- Sets "SUPER" key as main modifier
 hl.bind(mod .. " + return", hl.dsp.exec_cmd(vars.termLaunch))
 hl.bind(mod .. " + SHIFT + return", hl.dsp.exec_cmd(vars.termfloat))
 -- bind = mod space, return, execr, $terminal start --class pseudo
-hl.bind(mod .. " + ALT + Delete", hl.dsp.exec_cmd(vars.rofiexec .. "/rofi_powermenu"))
+hl.bind(mod .. " + ALT + Delete",
+	hl.dsp.exec_cmd("sh -c 'out=$(qs ipc call powermenu toggle 2>&1) && [ -z \"$out\" ] || \"$HOME/scripts/hyprshutdown.sh\"'"))
 hl.bind("ALT + F1", hl.dsp.exec_cmd("qs ipc call launcher toggle"))
-hl.bind("ALT + F2", hl.dsp.exec_cmd(vars.rofiexec .. "/rofi_runner"))
-hl.bind("ALT + F4", hl.dsp.exec_cmd(vars.rofiexec .. "/sgpt"))
+hl.bind("ALT + F2", hl.dsp.exec_cmd("qs ipc call launcher standalone Runner"))
+hl.bind("ALT + F4", hl.dsp.exec_cmd("qs ipc call launcher standalone Sgpt"))
 -- bind = mod, period, execr, $rofiexec/rofi_emoji
 hl.bind(mod .. " + period", hl.dsp.exec_cmd("qs ipc call launcher standalone Emoji"))
 -- utils
-hl.bind(mod .. " + C", hl.dsp.exec_cmd(vars.rofiexec .. "/rofi_configs"))
+hl.bind(mod .. " + C", hl.dsp.exec_cmd("qs ipc call launcher standalone Configs"))
 -- bind = mod, m, execr, $rofiexec/rofi_music
 hl.bind(mod .. " + N", hl.dsp.exec_cmd("nmd"))
 -- bind = mod, r, execr, $rofiexec/rofi_asroot
@@ -61,6 +62,7 @@ hl.bind(mod .. " + SHIFT + G", hl.dsp.exec_cmd("gtk-launch shortwave.desktop"))
 -- XF86 keys & Misc
 -- hl.bind("XF86Print", hl.dsp.exec_cmd("pidof slurp || $HOME/scripts/sysutil.sh screenshot --now"))
 hl.bind(mod .. " + SHIFT + S", hl.dsp.exec_cmd("$HOME/scripts/sysutil.sh screenshot --area"))
+hl.bind("CTRL + " .. mod .. " + SHIFT + S", hl.dsp.exec_cmd("$HOME/scripts/hyprshot --area --freeze"))
 
 -- Volume
 hl.bind("XF86AudioRaiseVolume",
@@ -90,7 +92,8 @@ hl.bind("XF86AudioPlay",
 	{ locked = true, long_press = true })
 -- bindol = ,XF86AudioPlay, exec, [workspace 7 silent; noinitialfocus] playerctl --all-players pause || /opt/Aonsoku/aonsoku
 hl.bind("XF86AudioStop", hl.dsp.exec_cmd("playerctl -p spotify stop"))
-hl.bind("XF86PowerOff", hl.dsp.exec_cmd("$HOME/scripts/hyprshutdown.sh"))
+hl.bind("XF86PowerOff",
+	hl.dsp.exec_cmd("sh -c 'out=$(qs ipc call powermenu triggerShutdown 2>&1) && [ -z \"$out\" ] || \"$HOME/scripts/hyprshutdown.sh\"'"))
 
 -- Pause
 hl.bind(mod .. " + Pause", hl.dsp.exec_cmd("hyprfreeze -s -a"))
@@ -238,4 +241,4 @@ local autoclickers = {
 -- end
 
 hl.bind(mod .. " + SHIFT + Escape", hl.dsp.release_input_capture(), { allow_input_capture = true })
-hl.bind(mod .. " + CTRL + SHIFT + Escape", hl.dsp.exec_cmd("killall deskflow-core; deskflow-core server -s ~/.config/Deskflow/deskflow-server.conf"), { allow_input_capture = true })
+hl.bind(mod .. " + CTRL + SHIFT + Escape", hl.dsp.exec_cmd("killall deskflow-core; deskflow-core server --settings ~/.config/Deskflow/Deskflow.conf"), { allow_input_capture = true })

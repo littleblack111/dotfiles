@@ -27,8 +27,10 @@
     "matugen": false
   },
   "general": {
+    "closeOnSelection": true,
     "language": "en-US",
     "maxFps": 160,
+    "notifyOnWallpaperChange": false,
     "randomIncludeFavourites": false,
     "randomInterval": 300,
     "randomRotate": true

@@ -179,7 +179,7 @@ if hl.plugin.hyprglass then
 
     hg.config({
         enabled = true,
-        manage_window_blur = false,
+        -- manage_window_blur = false,
         default_theme = "dark",
         blur_strength = 5,
         blur_iterations = 5,

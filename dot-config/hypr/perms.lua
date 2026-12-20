@@ -7,12 +7,13 @@ hl.config({
 -- Screencopy
 hl.permission("/usr/(bin|local/bin)/grim", "screencopy", "allow")
 hl.permission("/usr/(lib|libexec|lib64)/xdg-desktop-portal-hyprland", "screencopy", "allow")
+hl.permission("/usr/(lib|libexec|lib64)/xdg-desktop-portal-hyprland", "screencopy", "allow")
 hl.permission("/usr/(bin|local/bin)/hyprpm", "plugin", "allow")
 
 hl.permission("/usr/bin/grim", "screencopy", "allow")
 hl.permission("/usr/bin/hyprlock", "screencopy", "allow")
-hl.permission("/usr/(lib|libexec|lib64)/xdg-desktop-portal-hyprland", "screencopy", "allow")
 hl.permission("/usr/bin/hyprland-preview-share-picker", "screencopy", "allow")
+hl.permission("/usr/bin/wayfreeze", "screencopy", "allow")
 
 -- Plugins
 hl.permission("/var/cache/hyprpm/system/dynamic-cursors/dynamic-cursors.so", "plugin", "allow")

@@ -58,7 +58,19 @@ LOCK_FILE="$XDG_RUNTIME_DIR/wallust-apply.lock"
 
 apply_themes_and_reload() {
 	exec 9>"$LOCK_FILE"
-	flock -x 9
+	if ! flock -w 30 -x 9; then
+		printf '[%s] lock timeout for img=%q\n' "$(date -Is)" "$img"
+		return 1
+	fi
+
+	if [[ -n "$img" && -f "$XDG_CONFIG_HOME/hypr/bg.conf" ]]; then
+		local latest_img=""
+		latest_img="$(sed -n 's/^\$bg = //p' "$XDG_CONFIG_HOME/hypr/bg.conf" 2>/dev/null | head -n 1 || true)"
+		if [[ -n "$latest_img" && "$img" != "$latest_img" ]]; then
+			printf '[%s] skip stale img=%q (latest=%q)\n' "$(date -Is)" "$img" "$latest_img"
+			return 0
+		fi
+	fi
 
 	printf '[%s] start type=%q img=%q\n' "$(date -Is)" "$type" "$img"
 

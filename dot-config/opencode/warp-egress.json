@@ -1,0 +1,10 @@
+{
+	"enabled": true,
+	"maxAttempts": 4,
+	"targets": [
+		{
+			"providerID": "opencode",
+			"modelID": "deepseek-v4.1-flash-free"
+		}
+	]
+}
