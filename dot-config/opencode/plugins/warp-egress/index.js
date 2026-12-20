@@ -1,5 +1,5 @@
 import { execFileSync, spawn } from "node:child_process";
-import { closeSync, existsSync, linkSync, mkdirSync, openSync, readFileSync, readdirSync, unlinkSync, unwatchFile, watchFile, writeFileSync } from "node:fs";
+import { closeSync, existsSync, linkSync, mkdirSync, openSync, readFileSync, readdirSync, renameSync, statSync, unlinkSync, unwatchFile, watchFile, writeFileSync } from "node:fs";
 import net from "node:net";
 import os from "node:os";
 import path from "node:path";
@@ -43,8 +43,26 @@ const HANDSHAKE_TIMEOUT_MS = 3_000;
 const LEASE_FILE = ".lease.json";
 const LEASE_GRACE_MS = 30_000;
 const DEFAULT_MAX_ATTEMPTS = 12;
-const MANAGER_VERSION = 3;
+const MANAGER_VERSION = 4;
+const LIMITED_IPS_FILE = "limited-ips.json";
 const LIMITED_IP_TTL_MS = 70 * 60_000;
+const LIMITED_IP_MIN_TTL_MS = 60_000;
+const LIMITED_IP_MAX_TTL_MS = 3 * 60 * 60_000;
+const LIMITED_IPS_LIMIT = 128;
+
+function parseRetryAfterMs(response) {
+	const header = response?.headers?.get?.("retry-after")?.trim();
+	if (!header) return LIMITED_IP_TTL_MS;
+	let ms = NaN;
+	if (/^\d+(?:\.\d+)?$/.test(header)) {
+		ms = Number(header) * 1000;
+	} else {
+		const date = Date.parse(header);
+		if (Number.isFinite(date)) ms = date - Date.now();
+	}
+	if (!Number.isFinite(ms) || ms <= 0) return LIMITED_IP_TTL_MS;
+	return Math.min(LIMITED_IP_MAX_TTL_MS, Math.max(LIMITED_IP_MIN_TTL_MS, Math.round(ms)));
+}
 
 function sleep(ms) {
 	return new Promise((resolve) => setTimeout(resolve, ms));
@@ -273,8 +291,59 @@ function createManager(stateDir) {
 	let closed = false;
 	const leaseToken = `${process.pid}-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
 	const retiring = new Map();
+	const limitedIpsFile = path.join(stateDir, LIMITED_IPS_FILE);
 	const limitedIps = new Map();
+	let limitedIpsMtime = 0;
 	const badAccounts = new Map();
+
+	function pruneLimitedIps(now = Date.now()) {
+		for (const [key, until] of limitedIps) {
+			if (!Number.isFinite(until) || until <= now) limitedIps.delete(key);
+		}
+		if (limitedIps.size <= LIMITED_IPS_LIMIT) return;
+		const keep = [...limitedIps.entries()]
+			.sort((a, b) => b[1] - a[1])
+			.slice(0, LIMITED_IPS_LIMIT);
+		limitedIps.clear();
+		for (const [key, until] of keep) limitedIps.set(key, until);
+	}
+
+	function loadLimitedIps(force = false) {
+		try {
+			const mtime = statSync(limitedIpsFile).mtimeMs;
+			if (!force && mtime === limitedIpsMtime) return;
+			limitedIpsMtime = mtime;
+			const parsed = JSON.parse(readFileSync(limitedIpsFile, "utf8"));
+			if (!parsed || typeof parsed !== "object") return;
+			const now = Date.now();
+			for (const [ip, until] of Object.entries(parsed)) {
+				const expiresAt = Number(until);
+				if (!ip || !Number.isFinite(expiresAt) || expiresAt <= now) continue;
+				const current = limitedIps.get(ip) ?? 0;
+				if (expiresAt > current) limitedIps.set(ip, expiresAt);
+			}
+			pruneLimitedIps(now);
+		} catch {}
+	}
+
+	function saveLimitedIps() {
+		const tmpPath = `${limitedIpsFile}.${process.pid}.${Math.random().toString(36).slice(2, 7)}.tmp`;
+		try {
+			pruneLimitedIps();
+			writeFileSync(tmpPath, JSON.stringify(Object.fromEntries(limitedIps)));
+			renameSync(tmpPath, limitedIpsFile);
+			try {
+				limitedIpsMtime = statSync(limitedIpsFile).mtimeMs;
+			} catch {}
+		} catch {
+			try {
+				unlinkSync(tmpPath);
+			} catch {}
+		}
+	}
+
+	loadLimitedIps(true);
+
 	const manager = {
 		version: MANAGER_VERSION,
 		notify: true,
@@ -287,23 +356,23 @@ function createManager(stateDir) {
 		log(message) {
 			if (manager.notify) console.error(`[warp-egress] ${message}`);
 		},
-		markLimited(ip) {
+		markLimited(ip, ttlMs = LIMITED_IP_TTL_MS) {
 			if (!ip) return;
+			loadLimitedIps(true);
 			const now = Date.now();
-			limitedIps.delete(ip);
-			limitedIps.set(ip, now);
-			for (const [key, at] of limitedIps) {
-				if (now - at <= LIMITED_IP_TTL_MS && limitedIps.size <= 64) break;
-				limitedIps.delete(key);
-			}
+			const duration = Number.isFinite(ttlMs) && ttlMs > 0 ? ttlMs : LIMITED_IP_TTL_MS;
+			const until = Math.max(limitedIps.get(ip) ?? 0, now + duration);
+			limitedIps.set(ip, until);
+			saveLimitedIps();
 		},
 	};
 
 	function isLimitedIp(ip) {
 		if (!ip) return false;
-		const at = limitedIps.get(ip);
-		if (!at) return false;
-		if (Date.now() - at <= LIMITED_IP_TTL_MS) return true;
+		loadLimitedIps();
+		const until = limitedIps.get(ip);
+		if (!until) return false;
+		if (until > Date.now()) return true;
 		limitedIps.delete(ip);
 		return false;
 	}
@@ -406,10 +475,7 @@ function createManager(stateDir) {
 		if (active?.accountDir) busy.add(active.accountDir);
 		let entries;
 		try {
-			entries = readdirSync(stateDir)
-				.filter((name) => name.startsWith("account-"))
-				.sort()
-				.reverse();
+			entries = readdirSync(stateDir).filter((name) => name.startsWith("account-"));
 		} catch {
 			return [];
 		}
@@ -422,6 +488,10 @@ function createManager(stateDir) {
 			const lease = readLease(dir);
 			if (leaseIsBusy(lease)) continue;
 			accounts.push(account);
+		}
+		for (let i = accounts.length - 1; i > 0; i--) {
+			const j = Math.floor(Math.random() * (i + 1));
+			[accounts[i], accounts[j]] = [accounts[j], accounts[i]];
 		}
 		return accounts;
 	}
@@ -795,7 +865,7 @@ async function warpFetch(event, manager, maxAttempts, notify) {
 				detail = (await response.clone().text()).replace(/\s+/g, " ").slice(0, 180);
 			} catch {}
 		}
-		manager.markLimited?.(state.ip);
+		manager.markLimited?.(state.ip, parseRetryAfterMs(response));
 		log(`rate limited (${response.status}) via ${state.ip} attempt ${attempt}/${maxAttempts}: ${detail}`);
 		if (attempt >= maxAttempts) {
 			event.response = response;
