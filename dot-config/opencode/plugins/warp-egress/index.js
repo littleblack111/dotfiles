@@ -43,7 +43,7 @@ const HANDSHAKE_TIMEOUT_MS = 3_000;
 const LEASE_FILE = ".lease.json";
 const LEASE_GRACE_MS = 30_000;
 const DEFAULT_MAX_ATTEMPTS = 12;
-const MANAGER_VERSION = 4;
+const MANAGER_VERSION = 5;
 const LIMITED_IPS_FILE = "limited-ips.json";
 const LIMITED_IP_TTL_MS = 70 * 60_000;
 const LIMITED_IP_MIN_TTL_MS = 60_000;
@@ -62,6 +62,24 @@ function parseRetryAfterMs(response) {
 	}
 	if (!Number.isFinite(ms) || ms <= 0) return LIMITED_IP_TTL_MS;
 	return Math.min(LIMITED_IP_MAX_TTL_MS, Math.max(LIMITED_IP_MIN_TTL_MS, Math.round(ms)));
+}
+
+function limitKey(ip) {
+	const value = typeof ip === "string" ? ip.trim().toLowerCase() : "";
+	if (!value.includes(":")) return value;
+	const clean = value.split("%")[0];
+	const halves = clean.split("::");
+	if (halves.length > 2) return value;
+	const head = halves[0] ? halves[0].split(":") : [];
+	const tail = halves.length === 2 && halves[1] ? halves[1].split(":") : [];
+	if (head.length + tail.length > 8) return value;
+	const full =
+		halves.length === 2
+			? [...head, ...Array(8 - head.length - tail.length).fill("0"), ...tail]
+			: [...head, ...Array(8 - head.length).fill("0")];
+	if (full.length !== 8 || full.some((group) => !/^[0-9a-f]{1,4}$/.test(group))) return value;
+	const prefix = full.slice(0, 4).map((group) => Number.parseInt(group, 16).toString(16)).join(":");
+	return `${prefix}::/64`;
 }
 
 function sleep(ms) {
@@ -316,7 +334,8 @@ function createManager(stateDir) {
 			const parsed = JSON.parse(readFileSync(limitedIpsFile, "utf8"));
 			if (!parsed || typeof parsed !== "object") return;
 			const now = Date.now();
-			for (const [ip, until] of Object.entries(parsed)) {
+			for (const [rawIp, until] of Object.entries(parsed)) {
+				const ip = limitKey(rawIp);
 				const expiresAt = Number(until);
 				if (!ip || !Number.isFinite(expiresAt) || expiresAt <= now) continue;
 				const current = limitedIps.get(ip) ?? 0;
@@ -357,12 +376,13 @@ function createManager(stateDir) {
 			if (manager.notify) console.error(`[warp-egress] ${message}`);
 		},
 		markLimited(ip, ttlMs = LIMITED_IP_TTL_MS) {
-			if (!ip) return;
+			const key = limitKey(ip);
+			if (!key) return;
 			loadLimitedIps(true);
 			const now = Date.now();
 			const duration = Number.isFinite(ttlMs) && ttlMs > 0 ? ttlMs : LIMITED_IP_TTL_MS;
-			const until = Math.max(limitedIps.get(ip) ?? 0, now + duration);
-			limitedIps.set(ip, until);
+			const until = Math.max(limitedIps.get(key) ?? 0, now + duration);
+			limitedIps.set(key, until);
 			saveLimitedIps();
 		},
 		nextAvailableAt() {
@@ -378,12 +398,13 @@ function createManager(stateDir) {
 	};
 
 	function isLimitedIp(ip) {
-		if (!ip) return false;
+		const key = limitKey(ip);
+		if (!key) return false;
 		loadLimitedIps();
-		const until = limitedIps.get(ip);
+		const until = limitedIps.get(key);
 		if (!until) return false;
 		if (until > Date.now()) return true;
-		limitedIps.delete(ip);
+		limitedIps.delete(key);
 		return false;
 	}
 
@@ -827,10 +848,16 @@ function nextAvailableAt(manager, stateDir) {
 	try {
 		const parsed = JSON.parse(readFileSync(path.join(stateDir || defaultStateDir(), LIMITED_IPS_FILE), "utf8"));
 		const now = Date.now();
-		let earliest = null;
-		for (const raw of Object.values(parsed)) {
+		const byKey = new Map();
+		for (const [rawIp, raw] of Object.entries(parsed)) {
+			const key = limitKey(rawIp);
 			const until = Number(raw);
-			if (until > now && (earliest === null || until < earliest)) earliest = until;
+			if (!key || !Number.isFinite(until) || until <= now) continue;
+			if (until > (byKey.get(key) ?? 0)) byKey.set(key, until);
+		}
+		let earliest = null;
+		for (const until of byKey.values()) {
+			if (earliest === null || until < earliest) earliest = until;
 		}
 		return earliest;
 	} catch {
@@ -998,3 +1025,5 @@ export default {
 		return () => unwatchFile(file);
 	},
 };
+
+export { limitKey };
