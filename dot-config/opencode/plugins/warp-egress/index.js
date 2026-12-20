@@ -43,9 +43,10 @@ const HANDSHAKE_TIMEOUT_MS = 3_000;
 const LEASE_FILE = ".lease.json";
 const LEASE_GRACE_MS = 30_000;
 const DEFAULT_MAX_ATTEMPTS = 12;
-const MANAGER_VERSION = 6;
+const MANAGER_VERSION = 7;
 const FRESH_REGISTRATION_WINDOW_MS = 60_000;
 const FRESH_REGISTRATION_LIMIT = 4;
+const REGISTRATION_BLOCK_MS = 5 * 60_000;
 const LIMITED_IPS_FILE = "limited-ips.json";
 const LIMITED_IP_TTL_MS = 70 * 60_000;
 const LIMITED_IP_MIN_TTL_MS = 60_000;
@@ -336,6 +337,7 @@ function createManager(stateDir) {
 	let limitedIpsMtime = 0;
 	const badAccounts = new Map();
 	const freshRegistrations = [];
+	let freshRegistrationBlockedUntil = 0;
 
 	function pruneLimitedIps(now = Date.now()) {
 		for (const [key, until] of limitedIps) {
@@ -583,7 +585,11 @@ function createManager(stateDir) {
 				try {
 					unlinkSync(path.join(dir, "wgcf-account.toml"));
 				} catch {}
-				if (attempt < 3) await sleep(800 * attempt + Math.floor(Math.random() * 300));
+				if (attempt < 3 && !/429|too many requests/i.test(error?.message ?? String(error))) {
+					await sleep(800 * attempt + Math.floor(Math.random() * 300));
+				} else {
+					break;
+				}
 			}
 		}
 		if (!registered) throw new Error(`prepare account failed: ${lastError?.message ?? lastError}`);
@@ -603,15 +609,25 @@ function createManager(stateDir) {
 
 	async function acquireFreshAccount() {
 		const now = Date.now();
+		if (now < freshRegistrationBlockedUntil) return null;
 		while (freshRegistrations.length > 0 && now - freshRegistrations[0] >= FRESH_REGISTRATION_WINDOW_MS) {
 			freshRegistrations.shift();
 		}
 		if (freshRegistrations.length >= FRESH_REGISTRATION_LIMIT) return null;
 		freshRegistrations.push(now);
-		const account = await prepareAccount();
-		if (tryAcquireLease(account.dir)) return account;
-		releaseLease(account.dir);
-		throw new Error("new account lease unavailable");
+		try {
+			const account = await prepareAccount();
+			if (tryAcquireLease(account.dir)) return account;
+			releaseLease(account.dir);
+			throw new Error("new account lease unavailable");
+		} catch (error) {
+			const message = error?.message ?? String(error);
+			if (/429|too many requests/i.test(message)) {
+				freshRegistrationBlockedUntil = Date.now() + REGISTRATION_BLOCK_MS;
+				manager.log(`WARP registration rate-limited; pausing fresh registrations for ${REGISTRATION_BLOCK_MS / 60_000}m`);
+			}
+			throw error;
+		}
 	}
 
 	async function acquireAccount(exclude, preferFresh = false) {
