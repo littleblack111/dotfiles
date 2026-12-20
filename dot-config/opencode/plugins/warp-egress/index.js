@@ -43,7 +43,9 @@ const HANDSHAKE_TIMEOUT_MS = 3_000;
 const LEASE_FILE = ".lease.json";
 const LEASE_GRACE_MS = 30_000;
 const DEFAULT_MAX_ATTEMPTS = 12;
-const MANAGER_VERSION = 5;
+const MANAGER_VERSION = 6;
+const FRESH_REGISTRATION_WINDOW_MS = 60_000;
+const FRESH_REGISTRATION_LIMIT = 4;
 const LIMITED_IPS_FILE = "limited-ips.json";
 const LIMITED_IP_TTL_MS = 70 * 60_000;
 const LIMITED_IP_MIN_TTL_MS = 60_000;
@@ -80,6 +82,26 @@ function limitKey(ip) {
 	if (full.length !== 8 || full.some((group) => !/^[0-9a-f]{1,4}$/.test(group))) return value;
 	const prefix = full.slice(0, 4).map((group) => Number.parseInt(group, 16).toString(16)).join(":");
 	return `${prefix}::/64`;
+}
+
+function normalizeProfile(raw) {
+	const hasV6 = raw.split(/\r?\n/).some((line) => /^\s*Address\s*=.*:/i.test(line));
+	const out = [];
+	for (const line of raw.split(/\r?\n/)) {
+		const eq = line.indexOf("=");
+		if (eq > 0 && !line.trimStart().startsWith("#")) {
+			const key = line.slice(0, eq).trim();
+			const rest = line.slice(eq + 1).trim();
+			if (key === "Address" || key === "DNS" || key === "AllowedIPs") {
+				const parts = rest.split(",").map((part) => part.trim()).filter(Boolean);
+				const filtered = hasV6 ? parts.filter((part) => part.includes(":")) : parts;
+				for (const item of filtered.length > 0 ? filtered : parts) out.push(`${key} = ${item}`);
+				continue;
+			}
+		}
+		out.push(line);
+	}
+	return `${out.join("\n").replace(/\n+$/, "")}\n`;
 }
 
 function sleep(ms) {
@@ -313,6 +335,7 @@ function createManager(stateDir) {
 	const limitedIps = new Map();
 	let limitedIpsMtime = 0;
 	const badAccounts = new Map();
+	const freshRegistrations = [];
 
 	function pruneLimitedIps(now = Date.now()) {
 		for (const [key, until] of limitedIps) {
@@ -578,7 +601,33 @@ function createManager(stateDir) {
 		throw new Error(`prepare account failed: ${lastError?.message ?? lastError}`);
 	}
 
-	async function acquireAccount(exclude) {
+	async function acquireFreshAccount() {
+		const now = Date.now();
+		while (freshRegistrations.length > 0 && now - freshRegistrations[0] >= FRESH_REGISTRATION_WINDOW_MS) {
+			freshRegistrations.shift();
+		}
+		if (freshRegistrations.length >= FRESH_REGISTRATION_LIMIT) return null;
+		freshRegistrations.push(now);
+		const account = await prepareAccount();
+		if (tryAcquireLease(account.dir)) return account;
+		releaseLease(account.dir);
+		throw new Error("new account lease unavailable");
+	}
+
+	async function acquireAccount(exclude, preferFresh = false) {
+		if (preferFresh) {
+			try {
+				const fresh = await acquireFreshAccount();
+				if (fresh) return fresh;
+			} catch (error) {
+				const fallback = acquirePoolAccount(exclude);
+				if (fallback) return fallback;
+				throw new Error(`no WARP account available: ${error?.message ?? error}`);
+			}
+			const fallback = acquirePoolAccount(exclude);
+			if (fallback) return fallback;
+			throw new Error("no WARP account available: fresh registration limit reached");
+		}
 		const pooled = acquirePoolAccount(exclude);
 		if (pooled) return pooled;
 		try {
@@ -593,7 +642,10 @@ function createManager(stateDir) {
 	}
 
 	async function startWireproxy(account, endpoint, port) {
-		const profile = readFileSync(account.profilePath, "utf8").replace(/^Endpoint = .*/m, `Endpoint = ${endpoint}:2408`);
+		const profile = normalizeProfile(readFileSync(account.profilePath, "utf8")).replace(
+			/^Endpoint = .*/m,
+			`Endpoint = ${endpoint}:2408`,
+		);
 		const profilePath = path.join(account.dir, `profile-${port}.conf`);
 		const wireproxyConfig = path.join(account.dir, `wireproxy-${port}.conf`);
 		const logPath = path.join(stateDir, `wireproxy-${port}.log`);
@@ -693,13 +745,14 @@ function createManager(stateDir) {
 		if (closed) throw new Error("WARP egress manager closed");
 		const old = active;
 		const oldIp = old?.ip;
+		const preferFresh = !oldIp || isLimitedIp(oldIp);
 		let lastError = "";
 		const accountLimit = 3;
 		const triedAccounts = new Set();
 		for (let accountAttempt = 1; accountAttempt <= accountLimit; accountAttempt++) {
 			let account;
 			try {
-				account = await acquireAccount(triedAccounts);
+				account = await acquireAccount(triedAccounts, preferFresh);
 			} catch (error) {
 				lastError = error?.message ?? String(error);
 				manager.log(`account attempt ${accountAttempt}/${accountLimit} failed: ${lastError}`);
@@ -744,12 +797,18 @@ function createManager(stateDir) {
 					break;
 				}
 				startedAny = true;
-				if ((oldIp && started.ip === oldIp) || isLimitedIp(started.ip)) {
+				const alreadyLimited = isLimitedIp(started.ip);
+				if ((oldIp && started.ip === oldIp) || alreadyLimited) {
 					lastError = `WARP IP ${started.ip} is already limited`;
 					manager.log(`endpoint ${endpoint} returned already-limited IP ${started.ip}, trying next`);
 					try {
 						process.kill(started.pid, "SIGKILL");
 					} catch {}
+					if (alreadyLimited) {
+						badAccounts.set(account.dir, Date.now());
+						await sleep(80);
+						break;
+					}
 					await sleep(80);
 					continue;
 				}
@@ -1026,4 +1085,4 @@ export default {
 	},
 };
 
-export { limitKey };
+export { limitKey, normalizeProfile };
