@@ -45,6 +45,8 @@ const LEASE_GRACE_MS = 30_000;
 const DEFAULT_MAX_ATTEMPTS = 12;
 const MANAGER_VERSION = 3;
 const LIMITED_IP_TTL_MS = 70 * 60_000;
+const LIMIT_RE = /FreeLimit|free\s+(usage\s+)?limit|hourly\s+free\s+limit|rate[\s_-]?limit|too\s+many\s+requests|usage\s+limit|quota\s+exceeded/i;
+const WORKSPACE_QUOTA_RE = /FreeLimitGoActiveError|provider\.go-active|"reason"\s*:\s*"go_active"/i;
 
 function sleep(ms) {
 	return new Promise((resolve) => setTimeout(resolve, ms));
@@ -775,15 +777,20 @@ async function warpFetch(event, manager, maxAttempts, notify) {
 			continue;
 		}
 		let limited = response.status === 429;
+		let workspaceQuota = false;
 		let detail = "";
-		if (!limited && response.status >= 400 && response.status < 500) {
+		if (response.status === 429 || (response.status >= 400 && response.status < 500)) {
 			try {
 				const text = await response.clone().text();
-				if (/FreeLimit|free\s+(usage\s+)?limit|hourly\s+free\s+limit|rate[\s_-]?limit|too\s+many\s+requests|usage\s+limit|quota\s+exceeded/i.test(text)) {
-					limited = true;
-					detail = text.replace(/\s+/g, " ").slice(0, 180);
-				}
+				detail = text.replace(/\s+/g, " ").slice(0, 180);
+				workspaceQuota = WORKSPACE_QUOTA_RE.test(text);
+				if (!limited && LIMIT_RE.test(text)) limited = true;
 			} catch {}
+		}
+		if (workspaceQuota) {
+			log(`workspace quota (${response.status}) via ${state.ip} attempt ${attempt}/${maxAttempts}; not rotating: ${detail}`);
+			event.response = response;
+			return;
 		}
 		if (!limited) {
 			if (notify && response.status >= 400) log(`upstream status ${response.status} via ${state.ip}`);
