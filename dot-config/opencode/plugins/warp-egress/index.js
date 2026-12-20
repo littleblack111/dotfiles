@@ -1,5 +1,6 @@
-import { spawn } from "node:child_process";
-import { closeSync, existsSync, mkdirSync, openSync, readFileSync, readdirSync, unwatchFile, watchFile, writeFileSync } from "node:fs";
+import { execFileSync, spawn } from "node:child_process";
+import { closeSync, existsSync, linkSync, mkdirSync, openSync, readFileSync, readdirSync, unlinkSync, unwatchFile, watchFile, writeFileSync } from "node:fs";
+import net from "node:net";
 import os from "node:os";
 import path from "node:path";
 
@@ -38,10 +39,46 @@ const DEFAULT_TARGETS = [{ providerID: "opencode", modelID: "deepseek-v4.1-flash
 const MANAGER_KEY = Symbol.for("opencode.warp-egress.managers");
 const TRACE_URL = "https://www.cloudflare.com/cdn-cgi/trace";
 const RETIRE_MS = 120_000;
-const HANDSHAKE_TIMEOUT_MS = 2_300;
+const HANDSHAKE_TIMEOUT_MS = 3_000;
+const LEASE_FILE = ".lease.json";
+const LEASE_GRACE_MS = 30_000;
+const DEFAULT_MAX_ATTEMPTS = 12;
+const MANAGER_VERSION = 3;
+const LIMITED_IP_TTL_MS = 70 * 60_000;
 
 function sleep(ms) {
 	return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function isProcessAlive(pid) {
+	if (!Number.isFinite(pid) || pid <= 0) return false;
+	try {
+		process.kill(pid, 0);
+		return true;
+	} catch {
+		return false;
+	}
+}
+
+function readLease(dir) {
+	try {
+		return JSON.parse(readFileSync(path.join(dir, LEASE_FILE), "utf8"));
+	} catch {
+		return null;
+	}
+}
+
+function allocatePort() {
+	return new Promise((resolve, reject) => {
+		const server = net.createServer();
+		server.unref();
+		server.once("error", reject);
+		server.listen(0, "127.0.0.1", () => {
+			const address = server.address();
+			const port = typeof address === "object" && address ? address.port : 0;
+			server.close((error) => (error ? reject(error) : port ? resolve(port) : reject(new Error("failed to allocate port"))));
+		});
+	});
 }
 
 function resolveBinary(name, candidates) {
@@ -78,7 +115,7 @@ function loadConfig(file) {
 	return {
 		enabled: raw.enabled !== false,
 		targets,
-		maxAttempts: Number.isFinite(raw.maxAttempts) ? Math.max(1, raw.maxAttempts) : 4,
+		maxAttempts: Number.isFinite(raw.maxAttempts) ? Math.max(1, raw.maxAttempts) : DEFAULT_MAX_ATTEMPTS,
 		stateDir: typeof raw.stateDir === "string" && raw.stateDir.trim() ? raw.stateDir.trim() : undefined,
 		notify: raw.notify !== false,
 	};
@@ -93,11 +130,11 @@ function matchesTarget(target, event) {
 	return Boolean(target.providerID || target.modelID || target.urlPrefix);
 }
 
-function runCommand(cmd, args, cwd, timeoutMs) {
+function runCommand(cmd, args, cwd, timeoutMs, extraEnv) {
 	return new Promise((resolve, reject) => {
 		let child;
 		try {
-			child = spawn(cmd, args, { cwd, stdio: ["ignore", "pipe", "pipe"] });
+			child = spawn(cmd, args, { cwd, env: extraEnv ? { ...process.env, ...extraEnv } : process.env, stdio: ["ignore", "pipe", "pipe"] });
 		} catch (error) {
 			reject(error);
 			return;
@@ -153,29 +190,51 @@ async function traceViaProxy(port, timeoutMs) {
 	}
 }
 
-function isOrphanProcess(pid) {
+function shouldCleanProcess(pid) {
 	try {
 		const stat = readFileSync(`/proc/${pid}/stat`, "utf8");
 		const end = stat.lastIndexOf(")");
 		if (end === -1) return true;
 		const ppid = Number(stat.slice(end + 2).split(" ")[1]);
-		return !ppid || ppid === 1 || !existsSync(`/proc/${ppid}`);
+		if (!ppid || ppid === 1 || ppid === process.pid || !existsSync(`/proc/${ppid}`)) return true;
+		const comm = readFileSync(`/proc/${ppid}/comm`, "utf8").trim();
+		return comm === "systemd" || comm === "init";
 	} catch {
 		return true;
 	}
 }
 
 function cleanupOrphans(stateDir) {
+	if (existsSync("/proc")) {
+		try {
+			for (const entry of readdirSync("/proc")) {
+				if (!/^\d+$/.test(entry)) continue;
+				if (Number(entry) === process.pid) continue;
+				try {
+					const args = readFileSync(`/proc/${entry}/cmdline`, "utf8").split("\0");
+					const executable = (args[0] || "").split("/").pop();
+					if (executable !== "wireproxy" || !args.some((arg) => arg.startsWith(stateDir))) continue;
+					if (!shouldCleanProcess(Number(entry))) continue;
+					process.kill(Number(entry), "SIGTERM");
+				} catch {}
+			}
+		} catch {}
+		return;
+	}
 	try {
-		for (const entry of readdirSync("/proc")) {
-			if (!/^\d+$/.test(entry)) continue;
-			if (Number(entry) === process.pid) continue;
+		const output = execFileSync("ps", ["-axo", "pid=,ppid=,command="], { encoding: "utf8", timeout: 2000 });
+		for (const line of output.split("\n")) {
+			const match = line.match(/^\s*(\d+)\s+(\d+)\s+(\S+)(?:\s+(.*))?$/);
+			if (!match) continue;
+			const pid = Number(match[1]);
+			const ppid = Number(match[2]);
+			const command = match[3].split("/").pop();
+			const args = match[4] || "";
+			if (command !== "wireproxy" || !args.includes(stateDir)) continue;
+			if (pid === process.pid) continue;
+			if (ppid > 1 && ppid !== process.pid && isProcessAlive(ppid)) continue;
 			try {
-				const args = readFileSync(`/proc/${entry}/cmdline`, "utf8").split("\0");
-				const executable = (args[0] || "").split("/").pop();
-				if (executable !== "wireproxy" || !args.some((arg) => arg.startsWith(stateDir))) continue;
-				if (!isOrphanProcess(Number(entry))) continue;
-				process.kill(Number(entry), "SIGTERM");
+				process.kill(pid, "SIGTERM");
 			} catch {}
 		}
 	} catch {}
@@ -209,13 +268,15 @@ function createManager(stateDir) {
 	}
 
 	let active = null;
-	let standby = null;
-	let standbyPromise = null;
 	let rotationPromise = null;
 	let generation = 0;
-	let nextPort = 27100 + Math.floor(Math.random() * 200);
+	let closed = false;
+	const leaseToken = `${process.pid}-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
 	const retiring = new Map();
+	const limitedIps = new Map();
+	const badAccounts = new Map();
 	const manager = {
+		version: MANAGER_VERSION,
 		notify: true,
 		get active() {
 			return active;
@@ -226,70 +287,208 @@ function createManager(stateDir) {
 		log(message) {
 			if (manager.notify) console.error(`[warp-egress] ${message}`);
 		},
+		markLimited(ip) {
+			if (!ip) return;
+			const now = Date.now();
+			limitedIps.delete(ip);
+			limitedIps.set(ip, now);
+			for (const [key, at] of limitedIps) {
+				if (now - at <= LIMITED_IP_TTL_MS && limitedIps.size <= 64) break;
+				limitedIps.delete(key);
+			}
+		},
 	};
 
-	function allocatePort() {
-		for (let index = 0; index < 800; index++) {
-			const port = nextPort++;
-			if (nextPort > 27999) nextPort = 27100;
-			if (active?.port === port) continue;
-			let used = false;
-			for (const item of retiring.values()) {
-				if (item.port === port) {
-					used = true;
-					break;
-				}
+	function isLimitedIp(ip) {
+		if (!ip) return false;
+		const at = limitedIps.get(ip);
+		if (!at) return false;
+		if (Date.now() - at <= LIMITED_IP_TTL_MS) return true;
+		limitedIps.delete(ip);
+		return false;
+	}
+
+	function isBadAccount(dir) {
+		const at = badAccounts.get(dir);
+		if (!at) return false;
+		if (Date.now() - at < 3 * 60_000) return true;
+		badAccounts.delete(dir);
+		return false;
+	}
+
+	function accountFromDir(dir) {
+		const accountPath = path.join(dir, "wgcf-account.toml");
+		const profilePath = path.join(dir, "wgcf-profile.conf");
+		if (!existsSync(accountPath) || !existsSync(profilePath)) return null;
+		return { dir, profilePath };
+	}
+
+	function runningAccountDirs() {
+		const dirs = new Set();
+		const addFromArgs = (args) => {
+			for (const arg of args) {
+				if (!arg.startsWith(`${stateDir}${path.sep}`)) continue;
+				const rel = path.relative(stateDir, arg);
+				const name = rel.split(path.sep)[0];
+				if (name.startsWith("account-")) dirs.add(path.join(stateDir, name));
 			}
-			if (!used) return port;
+		};
+		if (existsSync("/proc")) {
+			try {
+				for (const entry of readdirSync("/proc")) {
+					if (!/^\d+$/.test(entry)) continue;
+					try {
+						const args = readFileSync(`/proc/${entry}/cmdline`, "utf8").split("\0");
+						const executable = (args[0] || "").split("/").pop();
+						if (executable !== "wireproxy") continue;
+						addFromArgs(args);
+					} catch {}
+				}
+				return dirs;
+			} catch {}
 		}
-		throw new Error("no free local port for wireproxy");
+		try {
+			const output = execFileSync("ps", ["-axo", "command="], { encoding: "utf8", timeout: 2000 });
+			for (const line of output.split("\n")) {
+				const args = line.trim().split(/\s+/);
+				if (args[0]?.split("/").pop() !== "wireproxy") continue;
+				addFromArgs(args);
+			}
+		} catch {}
+		return dirs;
+	}
+
+	function leaseIsBusy(lease) {
+		if (!lease || lease.token === leaseToken) return false;
+		if (lease.pid !== process.pid && isProcessAlive(lease.pid)) return true;
+		return Date.now() - Number(lease.at ?? 0) < LEASE_GRACE_MS;
+	}
+
+	function tryAcquireLease(dir) {
+		const leasePath = path.join(dir, LEASE_FILE);
+		for (let attempt = 0; attempt < 2; attempt++) {
+			const tmpPath = `${leasePath}.${process.pid}.${Math.random().toString(36).slice(2, 7)}`;
+			try {
+				writeFileSync(tmpPath, JSON.stringify({ pid: process.pid, token: leaseToken, at: Date.now() }), { flag: "wx" });
+				try {
+					linkSync(tmpPath, leasePath);
+					return true;
+				} catch (error) {
+					if (error?.code !== "EEXIST") return false;
+					const lease = readLease(dir);
+					if (lease?.token === leaseToken) return true;
+					if (leaseIsBusy(lease)) return false;
+					try {
+						unlinkSync(leasePath);
+					} catch {}
+				}
+			} finally {
+				try {
+					unlinkSync(tmpPath);
+				} catch {}
+			}
+		}
+		return false;
+	}
+
+	function releaseLease(dir) {
+		try {
+			const lease = readLease(dir);
+			if (lease?.token === leaseToken) unlinkSync(path.join(dir, LEASE_FILE));
+		} catch {}
+	}
+
+	function listPoolAccounts() {
+		const busy = runningAccountDirs();
+		for (const item of retiring.values()) {
+			if (item.accountDir) busy.add(item.accountDir);
+		}
+		if (active?.accountDir) busy.add(active.accountDir);
+		let entries;
+		try {
+			entries = readdirSync(stateDir)
+				.filter((name) => name.startsWith("account-"))
+				.sort()
+				.reverse();
+		} catch {
+			return [];
+		}
+		const accounts = [];
+		for (const name of entries) {
+			const dir = path.join(stateDir, name);
+			if (busy.has(dir) || isBadAccount(dir)) continue;
+			const account = accountFromDir(dir);
+			if (!account) continue;
+			const lease = readLease(dir);
+			if (leaseIsBusy(lease)) continue;
+			accounts.push(account);
+		}
+		return accounts;
+	}
+
+	function acquirePoolAccount(exclude) {
+		for (const account of listPoolAccounts()) {
+			if (exclude?.has(account.dir)) continue;
+			if (!tryAcquireLease(account.dir)) continue;
+			return account;
+		}
+		return null;
+	}
+
+	async function registerAccount(dir, attempt) {
+		const proxyUrl = active?.port ? `http://127.0.0.1:${active.port}` : null;
+		const useProxy = proxyUrl && attempt === 2;
+		const env = useProxy
+			? { HTTP_PROXY: proxyUrl, HTTPS_PROXY: proxyUrl, http_proxy: proxyUrl, https_proxy: proxyUrl }
+			: undefined;
+		await runCommand(wgcf, ["register", "--accept-tos"], dir, 12_000, env);
 	}
 
 	async function prepareAccount() {
 		const dir = path.join(stateDir, `account-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`);
 		mkdirSync(dir, { recursive: true });
-		try {
-			await runCommand(wgcf, ["register", "--accept-tos"], dir, 20_000);
-			await runCommand(wgcf, ["generate"], dir, 15_000);
-		} catch (error) {
-			throw new Error(`prepare account failed: ${error?.message ?? error}`);
-		}
-		const profilePath = path.join(dir, "wgcf-profile.conf");
-		if (!existsSync(profilePath)) throw new Error("wgcf generate did not create wgcf-profile.conf");
-		return { dir, profilePath };
-	}
-
-	async function ensureStandby() {
-		if (standby) return standby;
-		if (!standbyPromise) {
-			standbyPromise = prepareAccount()
-				.then((account) => {
-					standby = account;
-					return account;
-				})
-				.catch((error) => {
-					manager.log(`standby account failed: ${error?.message ?? error}`);
-					return null;
-				})
-				.finally(() => {
-					standbyPromise = null;
-				});
-		}
-		return standbyPromise;
-	}
-
-	async function takeAccount(preferFresh) {
-		if (!preferFresh) {
-			const pending = standby ?? (standbyPromise ? await standbyPromise : null);
-			if (pending) {
-				if (standby === pending) standby = null;
-				void ensureStandby();
-				return pending;
+		let lastError = null;
+		let registered = false;
+		for (let attempt = 1; attempt <= 3; attempt++) {
+			try {
+				await registerAccount(dir, attempt);
+				registered = true;
+				break;
+			} catch (error) {
+				lastError = error;
+				try {
+					unlinkSync(path.join(dir, "wgcf-account.toml"));
+				} catch {}
+				if (attempt < 3) await sleep(800 * attempt + Math.floor(Math.random() * 300));
 			}
 		}
-		const account = await prepareAccount();
-		void ensureStandby();
-		return account;
+		if (!registered) throw new Error(`prepare account failed: ${lastError?.message ?? lastError}`);
+		for (let attempt = 1; attempt <= 2; attempt++) {
+			try {
+				await runCommand(wgcf, ["generate"], dir, 10_000);
+				const profilePath = path.join(dir, "wgcf-profile.conf");
+				if (!existsSync(profilePath)) throw new Error("wgcf generate did not create wgcf-profile.conf");
+				return { dir, profilePath };
+			} catch (error) {
+				lastError = error;
+				if (attempt < 2) await sleep(500);
+			}
+		}
+		throw new Error(`prepare account failed: ${lastError?.message ?? lastError}`);
+	}
+
+	async function acquireAccount(exclude) {
+		const pooled = acquirePoolAccount(exclude);
+		if (pooled) return pooled;
+		try {
+			const account = await prepareAccount();
+			if (tryAcquireLease(account.dir)) return account;
+			throw new Error("new account lease unavailable");
+		} catch (error) {
+			const fallback = acquirePoolAccount(exclude);
+			if (fallback) return fallback;
+			throw new Error(`no WARP account available: ${error?.message ?? error}`);
+		}
 	}
 
 	async function startWireproxy(account, endpoint, port) {
@@ -307,11 +506,14 @@ function createManager(stateDir) {
 		} finally {
 			closeSync(logFd);
 		}
-		if (!child.pid) return null;
 		let exited = false;
+		child.once("error", () => {
+			exited = true;
+		});
 		child.once("exit", () => {
 			exited = true;
 		});
+		if (!child.pid) return null;
 		let trigger = null;
 		const triggerHandshake = () => {
 			if (trigger) return;
@@ -377,43 +579,92 @@ function createManager(stateDir) {
 		const timer = setTimeout(() => {
 			retiring.delete(old.pid);
 			try {
-				process.kill(old.pid, "SIGTERM");
+				process.kill(old.pid, "SIGKILL");
 			} catch {}
+			releaseLease(old.accountDir);
 			manager.log(`retired wireproxy pid=${old.pid} port=${old.port}`);
 		}, RETIRE_MS);
 		timer.unref?.();
-		retiring.set(old.pid, { timer, port: old.port });
+		retiring.set(old.pid, { timer, port: old.port, accountDir: old.accountDir });
 	}
 
 	async function doRotate(reason) {
+		if (closed) throw new Error("WARP egress manager closed");
 		const old = active;
 		const oldIp = old?.ip;
 		let lastError = "";
-		for (let accountAttempt = 0; accountAttempt < 2; accountAttempt++) {
+		const accountLimit = 3;
+		const triedAccounts = new Set();
+		for (let accountAttempt = 1; accountAttempt <= accountLimit; accountAttempt++) {
 			let account;
 			try {
-				account = await takeAccount(accountAttempt > 0);
+				account = await acquireAccount(triedAccounts);
 			} catch (error) {
 				lastError = error?.message ?? String(error);
-				manager.log(`account attempt ${accountAttempt + 1} failed: ${lastError}`);
+				manager.log(`account attempt ${accountAttempt}/${accountLimit} failed: ${lastError}`);
+				if (closed) throw new Error("WARP egress manager closed");
+				if (lastError.includes("no WARP account available")) break;
+				if (accountAttempt < accountLimit) await sleep(Math.min(1000 * accountAttempt, 3000));
 				continue;
 			}
+			if (closed) {
+				releaseLease(account.dir);
+				throw new Error("WARP egress manager closed");
+			}
+			triedAccounts.add(account.dir);
+			let attempted = false;
+			let startedAny = false;
 			const candidates = endpoints.slice(0, Math.min(endpoints.length, 5));
 			for (const endpoint of candidates) {
-				const port = allocatePort();
+				if (closed) {
+					lastError = "WARP egress manager closed";
+					break;
+				}
+				let port;
+				try {
+					port = await allocatePort();
+				} catch (error) {
+					lastError = error?.message ?? String(error);
+					break;
+				}
+				if (closed) {
+					lastError = "WARP egress manager closed";
+					break;
+				}
+				attempted = true;
 				const started = await startWireproxy(account, endpoint, port);
 				if (!started) continue;
+				if (closed) {
+					try {
+						process.kill(started.pid, "SIGKILL");
+					} catch {}
+					await sleep(50);
+					lastError = "WARP egress manager closed";
+					break;
+				}
+				startedAny = true;
+				if ((oldIp && started.ip === oldIp) || isLimitedIp(started.ip)) {
+					lastError = `WARP IP ${started.ip} is already limited`;
+					manager.log(`endpoint ${endpoint} returned already-limited IP ${started.ip}, trying next`);
+					try {
+						process.kill(started.pid, "SIGKILL");
+					} catch {}
+					await sleep(80);
+					continue;
+				}
 				generation++;
 				const current = { ...started, generation };
 				active = current;
 				if (old) retireActive(old);
 				manager.log(`new IP ${oldIp ?? "none"} -> ${current.ip} (${endpoint}, gen ${generation}, ${reason})`);
-				void ensureStandby();
 				return current;
 			}
-			lastError = `no working endpoint for ${account.dir}`;
+			if (attempted && !startedAny) badAccounts.set(account.dir, Date.now());
+			releaseLease(account.dir);
+			if (closed) throw new Error("WARP egress manager closed");
+			manager.log(`account ${path.basename(account.dir)} failed: ${lastError || "no working endpoint"}`);
 		}
-		throw new Error(`rotation failed: ${lastError || "unknown error"}`);
+		throw new Error(`rotation failed: ${lastError || "no WARP account available"}`);
 	}
 
 	function rotateLocked(reason) {
@@ -425,6 +676,7 @@ function createManager(stateDir) {
 	}
 
 	manager.ensureActive = async function ensureActive(reason) {
+		if (closed) throw new Error("WARP egress manager closed");
 		if (active) return active;
 		await rotateLocked(reason);
 		if (!active) throw new Error("no active WARP egress");
@@ -432,6 +684,7 @@ function createManager(stateDir) {
 	};
 
 	manager.ensureRotated = async function ensureRotated(seenGeneration, reason) {
+		if (closed) throw new Error("WARP egress manager closed");
 		if (active && active.generation !== seenGeneration) return active;
 		if (rotationPromise) {
 			try {
@@ -447,15 +700,24 @@ function createManager(stateDir) {
 
 	manager.warmup = async function warmup() {
 		await manager.ensureActive("warmup");
-		void ensureStandby();
 	};
 
 	manager.cleanup = function cleanup() {
-		for (const item of retiring.values()) clearTimeout(item.timer);
+		closed = true;
+		for (const [pid, item] of retiring) {
+			clearTimeout(item.timer);
+			try {
+				process.kill(pid, "SIGKILL");
+			} catch {}
+			releaseLease(item.accountDir);
+		}
 		retiring.clear();
-		try {
-			if (active?.pid) process.kill(active.pid, "SIGTERM");
-		} catch {}
+		if (active) {
+			try {
+				process.kill(active.pid, "SIGKILL");
+			} catch {}
+			releaseLease(active.accountDir);
+		}
 		active = null;
 	};
 
@@ -466,7 +728,10 @@ function getManager(options) {
 	const stateDir = path.resolve(options.stateDir || path.join(os.homedir(), ".local", "share", "opencode-warp-egress"));
 	const registry = globalThis[MANAGER_KEY] ?? (globalThis[MANAGER_KEY] = new Map());
 	let manager = registry.get(stateDir);
-	if (!manager) {
+	if (!manager || manager.version !== MANAGER_VERSION) {
+		try {
+			manager?.cleanup?.();
+		} catch {}
 		manager = createManager(stateDir);
 		registry.set(stateDir, manager);
 	}
@@ -477,15 +742,26 @@ async function warpFetch(event, manager, maxAttempts, notify) {
 	const log = (message) => {
 		if (notify) console.error(`[warp-egress] ${message}`);
 	};
+	const backoff = (attempt) => Math.min(4000, 500 * 2 ** Math.min(attempt - 1, 3)) + Math.floor(Math.random() * 250);
 	let lastError = null;
+	let blockedGeneration = null;
+	let blockReason = "";
 	for (let attempt = 1; attempt <= maxAttempts; attempt++) {
 		let state;
 		try {
 			state = await manager.ensureActive("request");
+			if (blockedGeneration !== null) {
+				if (state.generation === blockedGeneration) {
+					state = await manager.ensureRotated(state.generation, blockReason);
+				}
+				blockedGeneration = null;
+			}
 		} catch (error) {
 			lastError = error;
-			log(`no WARP egress: ${error?.message ?? error}`);
-			break;
+			log(`rotation failed (attempt ${attempt}/${maxAttempts}): ${error?.message ?? error}`);
+			if (error?.message === "WARP egress manager closed") break;
+			if (attempt < maxAttempts) await sleep(backoff(attempt));
+			continue;
 		}
 		let response;
 		try {
@@ -493,14 +769,9 @@ async function warpFetch(event, manager, maxAttempts, notify) {
 		} catch (error) {
 			lastError = error;
 			log(`request failed via ${state.ip}: ${error?.message ?? error}`);
-			if (attempt >= maxAttempts) break;
-			try {
-				await manager.ensureRotated(state.generation, "network error");
-			} catch (rotateError) {
-				lastError = rotateError;
-				log(`rotation after network error failed: ${rotateError?.message ?? rotateError}`);
-				break;
-			}
+			blockedGeneration = state.generation;
+			blockReason = "network error";
+			if (attempt < maxAttempts) await sleep(Math.min(1000, backoff(attempt)));
 			continue;
 		}
 		let limited = response.status === 429;
@@ -524,19 +795,17 @@ async function warpFetch(event, manager, maxAttempts, notify) {
 				detail = (await response.clone().text()).replace(/\s+/g, " ").slice(0, 180);
 			} catch {}
 		}
+		manager.markLimited?.(state.ip);
 		log(`rate limited (${response.status}) via ${state.ip} attempt ${attempt}/${maxAttempts}: ${detail}`);
 		if (attempt >= maxAttempts) {
 			event.response = response;
 			return;
 		}
 		try {
-			await manager.ensureRotated(state.generation, `upstream ${response.status}`);
-		} catch (rotateError) {
-			lastError = rotateError;
-			log(`rotation after rate limit failed: ${rotateError?.message ?? rotateError}`);
-			event.response = response;
-			return;
-		}
+			await response.body?.cancel();
+		} catch {}
+		blockedGeneration = state.generation;
+		blockReason = `upstream ${response.status}`;
 	}
 	event.response = new Response(
 		JSON.stringify({ error: { message: `WARP egress failed: ${lastError?.message ?? lastError ?? "unknown error"}` } }),
@@ -549,8 +818,7 @@ export default {
 	async setup(ctx) {
 		const options = ctx.options ?? {};
 		const file = configPath(options);
-		let config = loadConfig(file) ?? { enabled: true, targets: DEFAULT_TARGETS, maxAttempts: 4, notify: true };
-		let startupManager = null;
+		let config = loadConfig(file) ?? { enabled: true, targets: DEFAULT_TARGETS, maxAttempts: DEFAULT_MAX_ATTEMPTS, notify: true };
 		const applyManagerOptions = (manager) => {
 			manager.notify = config.notify !== false;
 		};
@@ -563,9 +831,9 @@ export default {
 			await warpFetch(event, manager, config.maxAttempts, config.notify !== false);
 		});
 		if (config.enabled && config.targets.length > 0) {
-			startupManager = getManager(config);
-			applyManagerOptions(startupManager);
-			void startupManager.warmup().catch((error) => {
+			const manager = getManager(config);
+			applyManagerOptions(manager);
+			void manager.warmup().catch((error) => {
 				if (config.notify !== false) console.error(`[warp-egress] warmup failed: ${error?.message ?? error}`);
 			});
 		}

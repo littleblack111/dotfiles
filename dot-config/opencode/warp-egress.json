@@ -1,6 +1,6 @@
 {
 	"enabled": true,
-	"maxAttempts": 4,
+	"maxAttempts": 12,
 	"targets": [
 		{
 			"providerID": "opencode",
