@@ -365,6 +365,16 @@ function createManager(stateDir) {
 			limitedIps.set(ip, until);
 			saveLimitedIps();
 		},
+		nextAvailableAt() {
+			loadLimitedIps(true);
+			pruneLimitedIps();
+			const now = Date.now();
+			let earliest = null;
+			for (const until of limitedIps.values()) {
+				if (until > now && (earliest === null || until < earliest)) earliest = until;
+			}
+			return earliest;
+		},
 	};
 
 	function isLimitedIp(ip) {
@@ -808,7 +818,74 @@ function getManager(options) {
 	return manager;
 }
 
-async function warpFetch(event, manager, maxAttempts, notify) {
+function defaultStateDir() {
+	return path.join(os.homedir(), ".local", "share", "opencode-warp-egress");
+}
+
+function nextAvailableAt(manager, stateDir) {
+	if (typeof manager.nextAvailableAt === "function") return manager.nextAvailableAt();
+	try {
+		const parsed = JSON.parse(readFileSync(path.join(stateDir || defaultStateDir(), LIMITED_IPS_FILE), "utf8"));
+		const now = Date.now();
+		let earliest = null;
+		for (const raw of Object.values(parsed)) {
+			const until = Number(raw);
+			if (until > now && (earliest === null || until < earliest)) earliest = until;
+		}
+		return earliest;
+	} catch {
+		return null;
+	}
+}
+
+function formatWait(ms) {
+	const seconds = Math.max(1, Math.ceil(ms / 1000));
+	if (seconds < 60) return `${seconds}s`;
+	const minutes = Math.floor(seconds / 60);
+	const remainder = seconds % 60;
+	return remainder ? `${minutes}m ${remainder}s` : `${minutes}m`;
+}
+
+async function limitResponseWithHint(response, manager, stateDir) {
+	const until = nextAvailableAt(manager, stateDir);
+	if (!until) return response;
+	const remaining = until - Date.now();
+	if (!Number.isFinite(remaining) || remaining <= 0) return response;
+	let text;
+	try {
+		text = await response.clone().text();
+	} catch {
+		return response;
+	}
+	let body;
+	try {
+		body = JSON.parse(text);
+	} catch {
+		return response;
+	}
+	const error = body?.error && typeof body.error === "object" ? body.error : body;
+	if (!error || typeof error !== "object") return response;
+	const existing = typeof error.message === "string" ? error.message.replace(/\s+/g, " ").trim() : "";
+	const clock = new Date(until).toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", hour12: false });
+	const hint = `Fastest next WARP IP in ${formatWait(remaining)} (at ${clock}).`;
+	error.type = "WarpEgressRateLimited";
+	error.message = existing ? `${hint} ${existing}` : `Free usage limit reached. ${hint}`;
+	const headers = new Headers(response.headers);
+	headers.delete("content-length");
+	headers.delete("content-encoding");
+	headers.set("content-type", "application/json");
+	headers.set("x-should-retry", "false");
+	try {
+		await response.body?.cancel();
+	} catch {}
+	return new Response(JSON.stringify(body), {
+		status: response.status,
+		statusText: response.statusText,
+		headers,
+	});
+}
+
+async function warpFetch(event, manager, maxAttempts, notify, stateDir) {
 	const log = (message) => {
 		if (notify) console.error(`[warp-egress] ${message}`);
 	};
@@ -868,7 +945,7 @@ async function warpFetch(event, manager, maxAttempts, notify) {
 		manager.markLimited?.(state.ip, parseRetryAfterMs(response));
 		log(`rate limited (${response.status}) via ${state.ip} attempt ${attempt}/${maxAttempts}: ${detail}`);
 		if (attempt >= maxAttempts) {
-			event.response = response;
+			event.response = await limitResponseWithHint(response, manager, stateDir);
 			return;
 		}
 		try {
@@ -898,7 +975,7 @@ export default {
 			if (!target) return;
 			const manager = getManager(config);
 			applyManagerOptions(manager);
-			await warpFetch(event, manager, config.maxAttempts, config.notify !== false);
+			await warpFetch(event, manager, config.maxAttempts, config.notify !== false, config.stateDir);
 		});
 		if (config.enabled && config.targets.length > 0) {
 			const manager = getManager(config);
