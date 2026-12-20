@@ -44,6 +44,13 @@ function sleep(ms) {
 	return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+function resolveBinary(name, candidates) {
+	for (const candidate of candidates) {
+		if (candidate && existsSync(candidate)) return candidate;
+	}
+	return name;
+}
+
 function configPath(options) {
 	if (typeof options?.config === "string" && options.config.trim()) return path.resolve(options.config);
 	const base = process.env.XDG_CONFIG_HOME || path.join(os.homedir(), ".config");
@@ -175,10 +182,18 @@ function cleanupOrphans(stateDir) {
 }
 
 function createManager(stateDir) {
-	const wgcf = existsSync(path.join(os.homedir(), ".local", "bin", "wgcf"))
-		? path.join(os.homedir(), ".local", "bin", "wgcf")
-		: "wgcf";
-	const wireproxy = process.env.WIREPROXY_BIN || "wireproxy";
+	const wgcf = resolveBinary("wgcf", [
+		process.env.WGCF_BIN,
+		path.join(os.homedir(), ".local", "bin", "wgcf"),
+		"/opt/homebrew/bin/wgcf",
+		"/usr/local/bin/wgcf",
+	]);
+	const wireproxy = resolveBinary("wireproxy", [
+		process.env.WIREPROXY_BIN,
+		path.join(os.homedir(), ".local", "bin", "wireproxy"),
+		"/opt/homebrew/bin/wireproxy",
+		"/usr/local/bin/wireproxy",
+	]);
 	mkdirSync(stateDir, { recursive: true });
 	cleanupOrphans(stateDir);
 
