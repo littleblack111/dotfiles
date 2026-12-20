@@ -111,7 +111,9 @@ hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("$HOME/scripts/sysutil.sh brigh
 hl.bind(mod .. " + D", hl.dsp.window.move({ workspace = "special:minimized", follow = false }))
 hl.bind(mod .. " + I", hl.dsp.workspace.toggle_special("minimized"))
 hl.bind(mod .. " + I", hl.dsp.window.move({ workspace = "+0" }))
-hl.bind(mod .. " + Q", hl.dsp.window.close(), { repeating = true })
+hl.bind(mod .. " + Q",
+	hl.dsp.exec_cmd("qs ipc call drop quit 2>/dev/null | grep -qx closed || hyprctl dispatch \"hl.dsp.window.close()\""),
+	{ repeating = true })
 -- hl.bind(mod .. " + SHIFT + Q", hl.dsp.window.close({ force = true }))
 hl.bind(mod .. " + SHIFT + Q", hl.dsp.window.kill())
 hl.bind("CTRL + ALT + Escape", hl.dsp.exec_cmd("hyprctl kill"))
